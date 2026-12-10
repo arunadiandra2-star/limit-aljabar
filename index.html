@@ -1,0 +1,3049 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRAWBERRY LIMIT LAND — The Sweet Journey to Infinity</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- html2canvas & jsPDF for reliable PDF Certificate Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    :root {
+      --berry-pink: #ff5c8a;
+      --berry-red: #e62e5c;
+      --berry-cream: #fff7f9;
+      --berry-mint: #38b28b;
+      --berry-blue: #4f6df5;
+      --berry-lemon: #f5b700;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #ffe4ec 0%, #fff6f9 45%, #e8f3ff 100%);
+      color: #4a2535;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Pastel Polka Dot Backdrop */
+    .berry-polka {
+      background-color: #fff6f9;
+      background-image: radial-gradient(#ffc2d4 1.8px, transparent 1.8px), radial-gradient(#ffd9e4 1.8px, #fff6f9 1.8px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 3px solid #ffc2d4;
+      border-radius: 1.75rem;
+      box-shadow: 0 14px 32px rgba(214, 51, 108, 0.12);
+    }
+
+    /* Tactile Candy Buttons */
+    .btn-candy {
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 5px 0 rgba(168, 28, 69, 0.32), 0 8px 16px rgba(230, 46, 92, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-candy:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.04);
+    }
+    .btn-candy:active:not(:disabled) {
+      transform: translateY(3px) scale(0.98);
+      box-shadow: 0 2px 0 rgba(168, 28, 69, 0.32);
+    }
+    .btn-candy:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Character Animations: Idle, Walk, Happy, Sad */
+    @keyframes charIdle {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-5px) scaleY(1.02); }
+    }
+    @keyframes charWalk {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      25% { transform: translateY(-7px) rotate(0deg); }
+      50% { transform: translateY(0px) rotate(3deg); }
+      75% { transform: translateY(-7px) rotate(0deg); }
+    }
+    @keyframes charHappy {
+      0%, 100% { transform: translateY(0) scale(1); }
+      30% { transform: translateY(-14px) scale(1.08) rotate(-4deg); }
+      60% { transform: translateY(-6px) scale(1.04) rotate(4deg); }
+    }
+    @keyframes charSad {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-5px) rotate(-4deg); }
+      75% { transform: translateX(5px) rotate(4deg); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes coinFly {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-50px) scale(1.3); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 92, 138, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(255, 92, 138, 0); }
+    }
+
+    .anim-idle { animation: charIdle 2.8s ease-in-out infinite; }
+    .anim-walk { animation: charWalk 0.9s ease-in-out infinite; }
+    .anim-happy { animation: charHappy 0.85s ease-in-out infinite; }
+    .anim-sad { animation: charSad 0.55s ease-in-out infinite; }
+    .animate-float { animation: floatSlow 3.5s ease-in-out infinite; }
+    .animate-pop { animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .animate-pulse-glow { animation: pulseGlow 2.2s infinite; }
+    .coin-toast { animation: coinFly 1.2s ease-out forwards; pointer-events: none; }
+
+    /* Mathematical Notation Formatting */
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-weight: 700;
+    }
+    .math-frac > span:first-child {
+      border-bottom: 2px solid currentColor;
+      padding: 0 5px 1px;
+      line-height: 1.15;
+    }
+    .math-frac > span:last-child {
+      padding: 1px 5px 0;
+      line-height: 1.15;
+    }
+    .math-lim {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin-right: 6px;
+      line-height: 1;
+    }
+    .math-lim .lim-word {
+      font-weight: 800;
+      font-size: 1.05em;
+    }
+    .math-lim .lim-sub {
+      font-size: 0.74em;
+      font-weight: 700;
+    }
+
+    /* Landscape Print Support for Digital Certificate */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #certificate-printable, #certificate-printable * {
+        visibility: visible !important;
+      }
+      #certificate-printable {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        z-index: 99999 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      @page {
+        size: landscape;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body class="berry-polka selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- Decorative Pastel Clouds & Fruit Sparkles Background -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-45" aria-hidden="true">
+    <svg class="absolute top-6 left-6 w-24 h-14 text-white animate-float" viewBox="0 0 120 70" fill="currentColor">
+      <path d="M30 55h65a20 20 0 0 0 4-39.6A26 26 0 0 0 49 12a22 22 0 0 0-21 16A18 18 0 0 0 30 55z"/>
+    </svg>
+    <svg class="absolute top-20 right-10 w-28 h-16 text-white animate-float" style="animation-delay:1.3s" viewBox="0 0 120 70" fill="currentColor">
+      <path d="M30 55h65a20 20 0 0 0 4-39.6A26 26 0 0 0 49 12a22 22 0 0 0-21 16A18 18 0 0 0 30 55z"/>
+    </svg>
+    <svg class="absolute bottom-14 left-10 w-16 h-16 text-pink-300 animate-float" style="animation-delay:0.8s" viewBox="0 0 64 64" fill="currentColor">
+      <path d="M32 14c-8 0-16 6-16 17 0 12 12 23 16 25 4-2 16-13 16-25 0-11-8-17-16-17z"/>
+      <path d="M22 14c3-5 7-7 10-7s7 2 10 7c-4 2-7 1-10-1-3 2-6 3-10 1z" fill="#6ee7b7"/>
+    </svg>
+    <svg class="absolute bottom-12 right-12 w-16 h-16 text-amber-300 animate-float" style="animation-delay:1.9s" viewBox="0 0 64 64" fill="currentColor">
+      <circle cx="32" cy="32" r="18"/>
+      <circle cx="32" cy="10" r="5" fill="#f9a8d4"/>
+      <circle cx="32" cy="54" r="5" fill="#f9a8d4"/>
+      <circle cx="10" cy="32" r="5" fill="#f9a8d4"/>
+      <circle cx="54" cy="32" r="5" fill="#f9a8d4"/>
+    </svg>
+  </div>
+
+  <!-- PERSISTENT TOP HUD (Shown during gameplay) -->
+  <header id="game-hud" class="hidden sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-pink-200 px-3 py-2 sm:px-6 shadow-sm">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Player & Chosen Original Character -->
+      <div class="flex items-center gap-2.5">
+        <div id="hud-avatar" class="w-11 h-11 rounded-full border-2 border-pink-400 overflow-hidden bg-pink-50 flex-shrink-0 shadow-sm flex items-center justify-center"></div>
+        <div class="leading-tight">
+          <div id="hud-player-name" class="font-display font-bold text-sm sm:text-base text-pink-700 truncate max-w-[140px] sm:max-w-[200px]">Pemain</div>
+          <div id="hud-char-name" class="text-xs font-bold text-pink-500">Berry Belle</div>
+        </div>
+      </div>
+
+      <!-- Center HUD: Berry Hearts, Coins & Game Points, Stars, 30s Active Timer -->
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <!-- 3 Berry Hearts -->
+        <div class="flex items-center gap-1 bg-rose-50 border-2 border-rose-200 px-2.5 py-1 rounded-full" title="Berry Hearts (Nyawa Petualangan)">
+          <span id="hud-hearts" class="flex items-center gap-1 text-rose-500 text-sm sm:text-base"></span>
+        </div>
+
+        <!-- Berry Coins & Game Points (10 coins = 10 Game Points) -->
+        <div class="flex items-center gap-1.5 bg-amber-50 border-2 border-amber-200 px-3 py-1 rounded-full" title="Setiap 10 Koin = 10 Game Points (Terpisah dari Math Score)">
+          <i class="fa-solid fa-coins text-amber-500"></i>
+          <span id="hud-coins" class="font-display font-bold text-amber-800 text-xs sm:text-sm">0 Koin</span>
+          <span class="text-amber-400">|</span>
+          <span id="hud-points" class="font-display font-bold text-pink-600 text-xs sm:text-sm">0 Pts</span>
+        </div>
+
+        <!-- Stars -->
+        <div class="flex items-center gap-1 bg-purple-50 border-2 border-purple-200 px-2.5 py-1 rounded-full" title="Bintang Terkumpul">
+          <i class="fa-solid fa-star text-yellow-400"></i>
+          <span id="hud-stars" class="font-display font-bold text-purple-700 text-xs sm:text-sm">0</span>
+        </div>
+
+        <!-- 30-Second Active Gameplay Timer -->
+        <div class="hidden md:flex items-center gap-1.5 bg-emerald-50 border-2 border-emerald-200 px-3 py-1 rounded-full" title="Waktu Bermain Aktif (Checkpoint muncul tiap 30 detik aktif)">
+          <i class="fa-solid fa-stopwatch text-emerald-600"></i>
+          <span id="hud-timer" class="font-display font-bold text-emerald-700 text-xs">00:00</span>
+          <span id="hud-timer-badge" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-800">AKTIF</span>
+        </div>
+      </div>
+
+      <!-- Quick Audio & Menu Buttons -->
+      <div class="flex items-center gap-1.5">
+        <button onclick="navigateTo('main-menu')" class="px-2.5 py-1.5 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold text-xs sm:text-sm transition" title="Main Menu">
+          <i class="fa-solid fa-house"></i> <span class="hidden sm:inline">Menu</span>
+        </button>
+        <button onclick="toggleMusic()" id="hud-music-btn" class="w-9 h-9 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center transition" title="Music On/Off">
+          <i class="fa-solid fa-music"></i>
+        </button>
+        <button onclick="toggleSfx()" id="hud-sfx-btn" class="w-9 h-9 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-700 flex items-center justify-center transition" title="SFX On/Off">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Reward Toast Container -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main id="app-root" class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-8 min-h-[calc(100vh-70px)] flex flex-col justify-center">
+    <!-- Dynamic Screens Rendered Here -->
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 text-center py-4 px-4 text-xs text-pink-800/75 font-semibold">
+    <p><strong>STRAWBERRY LIMIT LAND — The Sweet Journey to Infinity</strong> • Created by <strong>ARUNA DIANDRA</strong></p>
+    <p class="mt-0.5 text-[11px] text-pink-700/65">Game Edukasi Matematika Interaktif SMA Kelas XII • Materi Limit Fungsi Aljabar • 100% Original Fruit-Fantasy Artwork</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: HOW TO PLAY                                      -->
+  <!-- ========================================================= -->
+  <div id="howto-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="glass-card max-w-2xl w-full p-5 sm:p-7 max-h-[90vh] overflow-y-auto animate-pop">
+      <div class="flex items-center justify-between border-b-2 border-pink-100 pb-3">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-pink-700">
+          <i class="fa-solid fa-compass text-pink-500 mr-2"></i>Cara Bermain
+        </h2>
+        <button onclick="closeModal('howto-modal')" class="w-10 h-10 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 flex items-center justify-center font-bold">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 mt-4 text-sm sm:text-base text-gray-700">
+        <div class="flex items-start gap-3 p-3 rounded-2xl bg-pink-50 border border-pink-200">
+          <span class="w-8 h-8 rounded-full bg-pink-500 text-white font-display font-bold flex items-center justify-center flex-shrink-0">1</span>
+          <div>
+            <h4 class="font-display font-bold text-pink-800">Isi Identitas & Pilih Karakter Original</h4>
+            <p class="text-xs sm:text-sm">Masukkan Nama Lengkap, Kelas, dan Nomor Absen, lalu pilih 1 dari 6 karakter original dunia buah (*Berry Belle, Blueberry Bloom, Raspberry Ruby, Sunny Orange, Lemon Lolly,* atau *Ginger Cookie*). Pilihanmu menentukan tema sertifikat akhir!</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 p-3 rounded-2xl bg-indigo-50 border border-indigo-200">
+          <span class="w-8 h-8 rounded-full bg-indigo-500 text-white font-display font-bold flex items-center justify-center flex-shrink-0">2</span>
+          <div>
+            <h4 class="font-display font-bold text-indigo-800">Jelajahi 3 Dunia Secara Berurutan</h4>
+            <p class="text-xs sm:text-sm">Pelajari materi & contoh soal di <strong>Berry Village</strong> (Substitusi), <strong>Blueberry Forest</strong> (Pemfaktoran), dan <strong>Lemon Garden</strong> (Merasionalkan Akar), mainkan mini game unik tiap dunia, dan selesaikan 2 latihan soal.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 p-3 rounded-2xl bg-amber-50 border border-amber-200">
+          <span class="w-8 h-8 rounded-full bg-amber-500 text-white font-display font-bold flex items-center justify-center flex-shrink-0">3</span>
+          <div>
+            <h4 class="font-display font-bold text-amber-800">Sistem Checkpoint 30 Detik Aktif & Nyawa Berry</h4>
+            <p class="text-xs sm:text-sm">Setiap 30 detik waktu bermain aktif, muncul tantangan <strong>MATH CHECKPOINT AHEAD!</strong> Timer otomatis berhenti saat kamu membaca materi atau mengerjakan soal. Kamu memiliki <strong>3 Hati Berry</strong> untuk petualangan (tidak berkurang saat membaca materi).</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <span class="w-8 h-8 rounded-full bg-emerald-500 text-white font-display font-bold flex items-center justify-center flex-shrink-0">4</span>
+          <div>
+            <h4 class="font-display font-bold text-emerald-800">Koin vs Math Score, Final Challenge & Sertifikat</h4>
+            <p class="text-xs sm:text-sm">Setiap <strong>10 Koin = 10 Game Points</strong> (terpisah dari <strong>Math Score</strong> yang dihitung dari 10 soal <em>Final Challenge</em> dengan 5 Hati khusus). Setelah refleksi 8 pertanyaan, unduh sertifikat PDF atau cetak langsung!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 text-right">
+        <button onclick="closeModal('howto-modal')" class="btn-candy px-6 py-2.5 rounded-2xl bg-pink-500 text-white font-display font-bold">
+          Siap Bertualang!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: 30-SECOND ACTIVE PLAY MATH CHECKPOINT            -->
+  <!-- ========================================================= -->
+  <div id="checkpoint-modal" class="hidden fixed inset-0 z-50 bg-rose-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="glass-card max-w-xl w-full p-5 sm:p-7 border-4 border-amber-400 animate-pop">
+      <div class="text-center">
+        <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-800 font-display font-bold text-xs sm:text-sm uppercase tracking-wider animate-bounce">
+          <i class="fa-solid fa-bell text-amber-600"></i> MATH CHECKPOINT AHEAD!
+        </span>
+        <h3 class="font-display text-2xl font-bold text-pink-700 mt-2">Checkpoint Petualangan (30 Detik Aktif)</h3>
+        <p class="text-xs text-gray-500">Permainan dijeda sementara. Jawab soal limit berikut dan baca pembahasannya!</p>
+      </div>
+
+      <div id="checkpoint-body" class="mt-4"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: CUSTOM DIALOGUE / NOTIFICATION BOX               -->
+  <!-- ========================================================= -->
+  <div id="message-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card max-w-md w-full p-6 text-center animate-pop">
+      <div id="msg-avatar" class="mx-auto mb-3 flex justify-center"></div>
+      <h3 id="msg-title" class="font-display text-2xl font-bold text-pink-700">Pemberitahuan</h3>
+      <p id="msg-text" class="text-sm sm:text-base text-gray-700 mt-2 leading-relaxed"></p>
+      <div id="msg-actions" class="mt-5 flex justify-center gap-3">
+        <button onclick="closeModal('message-modal')" class="btn-candy px-6 py-2.5 rounded-2xl bg-pink-500 text-white font-display font-bold">
+          OK
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT COMPLETE GAME ENGINE                           -->
+  <!-- ========================================================= -->
+  <script>
+    /* ==========================================================================
+       1. SIX 100% ORIGINAL KAWAII VECTOR CHARACTERS (IDLE, WALK, HAPPY, SAD)
+       ========================================================================== */
+    const CHARACTERS = [
+      {
+        id: 'berry-belle',
+        name: 'Berry Belle',
+        fruitTheme: 'Stroberi Manis',
+        specialty: 'Substitusi Langsung',
+        personality: 'Ceria, hangat, dan selalu menyemangati teman-teman dengan senyum stroberi.',
+        primary: '#e62e5c',
+        secondary: '#ff8fab',
+        softBg: '#fff0f5',
+        border: '#ff5c8a',
+        text: '#9d174d',
+        hairMain: '#ff5c8a',
+        hairShade: '#d62456',
+        outfitMain: '#ff4d79',
+        outfitAccent: '#ffe3ec',
+        certTheme: {
+          bg: 'linear-gradient(135deg, #fff0f5 0%, #ffdce7 52%, #ffffff 100%)',
+          border: '#e62e5c',
+          accent: '#ff5c8a',
+          ribbon: '#be123c',
+          edition: 'Strawberry Blossom Edition'
+        }
+      },
+      {
+        id: 'blueberry-bloom',
+        name: 'Blueberry Bloom',
+        fruitTheme: 'Blueberry Ajaib',
+        specialty: 'Metode Pemfaktoran',
+        personality: 'Pintar, suka membaca buku teka-teki aljabar, dan tenang saat mengurai 0/0.',
+        primary: '#3b5bdb',
+        secondary: '#845ef7',
+        softBg: '#eef2ff',
+        border: '#4c6ef5',
+        text: '#1e3a8a',
+        hairMain: '#4263eb',
+        hairShade: '#364fc7',
+        outfitMain: '#5c7cfa',
+        outfitAccent: '#e5dbff',
+        certTheme: {
+          bg: 'linear-gradient(135deg, #eef2ff 0%, #e0e7ff 52%, #f5f3ff 100%)',
+          border: '#3b5bdb',
+          accent: '#7950f2',
+          ribbon: '#312e81',
+          edition: 'Blueberry Twilight Edition'
+        }
+      },
+      {
+        id: 'raspberry-ruby',
+        name: 'Raspberry Ruby',
+        fruitTheme: 'Raspberry Berkilau',
+        specialty: 'Penyederhanaan Fungsi',
+        personality: 'Kreatif, penuh gaya, teliti, dan pandai menemukan faktor persekutuan.',
+        primary: '#c2255c',
+        secondary: '#d6336c',
+        softBg: '#fdf2f8',
+        border: '#e64980',
+        text: '#831843',
+        hairMain: '#d6336c',
+        hairShade: '#a61e4d',
+        outfitMain: '#e64980',
+        outfitAccent: '#f3d9fa',
+        certTheme: {
+          bg: 'linear-gradient(135deg, #fdf2f8 0%, #fce7f3 52%, #f3e8ff 100%)',
+          border: '#c2255c',
+          accent: '#ae3ec9',
+          ribbon: '#86198f',
+          edition: 'Raspberry Velvet Edition'
+        }
+      },
+      {
+        id: 'sunny-orange',
+        name: 'Sunny Orange',
+        fruitTheme: 'Jeruk Cerah',
+        specialty: 'Ketelitian Substitusi',
+        personality: 'Ramah, optimis, dan membawa energi matahari di setiap langkah petualangan.',
+        primary: '#e8590c',
+        secondary: '#ff922b',
+        softBg: '#fff4e6',
+        border: '#f76707',
+        text: '#9a3412',
+        hairMain: '#8c4a27',
+        hairShade: '#693418',
+        outfitMain: '#ff922b',
+        outfitAccent: '#ffe8cc',
+        certTheme: {
+          bg: 'linear-gradient(135deg, #fff4e6 0%, #ffe8cc 52%, #ffffff 100%)',
+          border: '#e8590c',
+          accent: '#fd7e14',
+          ribbon: '#9a3412',
+          edition: 'Sunny Peach Blossom Edition'
+        }
+      },
+      {
+        id: 'lemon-lolly',
+        name: 'Lemon Lolly',
+        fruitTheme: 'Lemon Segar',
+        specialty: 'Merasionalkan Bentuk Akar',
+        personality: 'Riang, penuh ide segar, dan ahli mengalikan bentuk sekawan dengan cepat.',
+        primary: '#d97706',
+        secondary: '#fcc419',
+        softBg: '#fefce8',
+        border: '#eab308',
+        text: '#854d0e',
+        hairMain: '#ffd43b',
+        hairShade: '#f59f00',
+        outfitMain: '#fcc419',
+        outfitAccent: '#fff9db',
+        certTheme: {
+          bg: 'linear-gradient(135deg, #fefce8 0%, #fef08a 48%, #ffffff 100%)',
+          border: '#ca8a04',
+          accent: '#eab308',
+          ribbon: '#854d0e',
+          edition: 'Lemon Pastel Meringue Edition'
+        }
+      },
+      {
+        id: 'ginger-cookie',
+        name: 'Ginger Cookie',
+        fruitTheme: 'Kue Jahe Bakery',
+        specialty: 'Strategi & Logika Limit',
+        personality: 'Suka memanggang kue manis, pekerja keras, dan pantang menyerah.',
+        primary: '#9c5221',
+        secondary: '#d99b66',
+        softBg: '#fdf8f3',
+        border: '#b4652e',
+        text: '#6c3410',
+        hairMain: '#6f3b1e',
+        hairShade: '#4e2712',
+        outfitMain: '#b4652e',
+        outfitAccent: '#fff3bf',
+        certTheme: {
+          bg: 'linear-gradient(135deg, #fdf8f3 0%, #f5e6d3 52%, #fffbeb 100%)',
+          border: '#9c5221',
+          accent: '#c07138',
+          ribbon: '#6c3410',
+          edition: 'Ginger Bakery Cream Edition'
+        }
+      }
+    ];
+
+    /* Generates a 100% Original Kawaii Vector Illustration for each character
+       with dynamic mood ('idle' | 'walk' | 'happy' | 'sad') */
+    function renderOriginalCharacterSVG(charId, sizeClass = 'w-28 h-28', mood = 'idle') {
+      const c = CHARACTERS.find(item => item.id === charId) || CHARACTERS[0];
+      const animClass =
+        mood === 'happy' ? 'anim-happy' :
+        mood === 'sad' ? 'anim-sad' :
+        mood === 'walk' ? 'anim-walk' : 'anim-idle';
+
+      // Distinct Head Accessory SVG per original character
+      let accessorySvg = '';
+      if (c.id === 'berry-belle') {
+        // Cute original strawberry hairpin & ribbon
+        accessorySvg = `
+          <g transform="translate(76, 26)">
+            <path d="M0 6 C-7 6 -11 12 -9 20 C-7 27 0 32 0 32 C0 32 7 27 9 20 C11 12 7 6 0 6 Z" fill="#ff2a6d"/>
+            <path d="M-8 7 Q0 2 8 7 Q3 11 0 9 Q-3 11 -8 7 Z" fill="#20c997"/>
+            <circle cx="-3" cy="15" r="1.1" fill="#fff0f6"/>
+            <circle cx="3" cy="17" r="1.1" fill="#fff0f6"/>
+            <circle cx="0" cy="23" r="1.1" fill="#fff0f6"/>
+          </g>
+        `;
+      } else if (c.id === 'blueberry-bloom') {
+        // Cute pastel blueberry beret & twin berries
+        accessorySvg = `
+          <g transform="translate(56, 16)">
+            <ellipse cx="0" cy="6" rx="22" ry="9" fill="#5c7cfa" stroke="#364fc7" stroke-width="2"/>
+            <circle cx="15" cy="9" r="5.5" fill="#3b5bdb"/>
+            <circle cx="21" cy="12" r="4.5" fill="#7048e8"/>
+            <path d="M13 4 L18 1 L20 6 Z" fill="#38d9a9"/>
+          </g>
+        `;
+      } else if (c.id === 'raspberry-ruby') {
+        // Cute magenta bow & raspberry cluster
+        accessorySvg = `
+          <g transform="translate(34, 24)">
+            <path d="M0 8 L-11 2 L-9 15 Z" fill="#f06595"/>
+            <path d="M0 8 L11 2 L9 15 Z" fill="#f06595"/>
+            <circle cx="0" cy="8" r="4.5" fill="#c2255c"/>
+            <circle cx="-3" cy="5" r="3" fill="#e64980"/>
+            <circle cx="3" cy="5" r="3" fill="#e64980"/>
+          </g>
+        `;
+      } else if (c.id === 'sunny-orange') {
+        // Cute orange blossom flower clip
+        accessorySvg = `
+          <g transform="translate(78, 28)">
+            <circle cx="0" cy="-6" r="5" fill="#ffffff"/>
+            <circle cx="6" cy="-1" r="5" fill="#ffffff"/>
+            <circle cx="4" cy="6" r="5" fill="#ffffff"/>
+            <circle cx="-4" cy="6" r="5" fill="#ffffff"/>
+            <circle cx="-6" cy="-1" r="5" fill="#ffffff"/>
+            <circle cx="0" cy="0" r="4.5" fill="#ff922b"/>
+          </g>
+        `;
+      } else if (c.id === 'lemon-lolly') {
+        // Cute lemon slice & pastel ribbon
+        accessorySvg = `
+          <g transform="translate(74, 24)">
+            <circle cx="0" cy="6" r="10" fill="#ffe066" stroke="#f59f00" stroke-width="2"/>
+            <circle cx="0" cy="6" r="7" fill="#fff9db"/>
+            <line x1="-7" y1="6" x2="7" y2="6" stroke="#fcc419" stroke-width="1.5"/>
+            <line x1="0" y1="-1" x2="0" y2="13" stroke="#fcc419" stroke-width="1.5"/>
+            <path d="M-8 -2 L-15 -6 L-12 2 Z" fill="#51cf66"/>
+          </g>
+        `;
+      } else if (c.id === 'ginger-cookie') {
+        // Cute pastel baker chef hat with icing wave
+        accessorySvg = `
+          <g transform="translate(60, 14)">
+            <path d="M-18 14 C-22 4 -10 -2 0 2 C10 -2 22 4 18 14 Z" fill="#fff9db" stroke="#d99b66" stroke-width="2"/>
+            <rect x="-15" y="12" width="30" height="7" rx="3" fill="#d99b66"/>
+            <circle cx="0" cy="6" r="2.5" fill="#ff6b6b"/>
+          </g>
+        `;
+      }
+
+      // Facial Expression based on mood
+      let faceSvg = '';
+      if (mood === 'happy') {
+        faceSvg = `
+          <!-- Happy Sparkling Eyes -->
+          <path d="M44 57 Q48 51 52 57" stroke="#4a2535" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          <path d="M68 57 Q72 51 76 57" stroke="#4a2535" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          <!-- Rosy Cheeks -->
+          <ellipse cx="42" cy="64" rx="5" ry="3" fill="#ff8fa3" opacity="0.75"/>
+          <ellipse cx="78" cy="64" rx="5" ry="3" fill="#ff8fa3" opacity="0.75"/>
+          <!-- Big Cheerful Smile -->
+          <path d="M53 65 Q60 74 67 65 Z" fill="#ff4d6d" stroke="#4a2535" stroke-width="1.8"/>
+        `;
+      } else if (mood === 'sad') {
+        faceSvg = `
+          <!-- Worried / Disappointed Eyes -->
+          <circle cx="48" cy="58" r="3.5" fill="#4a2535"/>
+          <circle cx="72" cy="58" r="3.5" fill="#4a2535"/>
+          <path d="M43 52 L52 54" stroke="#4a2535" stroke-width="2" stroke-linecap="round"/>
+          <path d="M77 52 L68 54" stroke="#4a2535" stroke-width="2" stroke-linecap="round"/>
+          <!-- Cute Wavy Pout -->
+          <path d="M54 69 Q60 64 66 69" stroke="#4a2535" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        `;
+      } else {
+        // Default Cute Idle / Walk Expression
+        faceSvg = `
+          <circle cx="48" cy="57" r="4.2" fill="#3b1d2a"/>
+          <circle cx="49.5" cy="55.5" r="1.5" fill="#ffffff"/>
+          <circle cx="72" cy="57" r="4.2" fill="#3b1d2a"/>
+          <circle cx="73.5" cy="55.5" r="1.5" fill="#ffffff"/>
+          <ellipse cx="42" cy="64" rx="4.5" ry="2.6" fill="#ff8fa3" opacity="0.65"/>
+          <ellipse cx="78" cy="64" rx="4.5" ry="2.6" fill="#ff8fa3" opacity="0.65"/>
+          <path d="M55 65 Q60 70 65 65" stroke="#4a2535" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+        `;
+      }
+
+      return `
+        <div class="${sizeClass} flex items-center justify-center select-none ${animClass}">
+          <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm" fill="none">
+            <!-- Soft Pastel Aura Circle -->
+            <circle cx="60" cy="60" r="55" fill="${c.softBg}" stroke="${c.border}" stroke-width="3"/>
+
+            <!-- Back Hair Silhouette -->
+            <path d="M30 56 C24 82 32 98 44 100 L76 100 C88 98 96 82 90 56 C88 32 74 22 60 22 C46 22 32 32 30 56 Z" fill="${c.hairShade}"/>
+
+            <!-- Cute Dress / Outfit -->
+            <path d="M40 84 L80 84 L87 108 L33 108 Z" fill="${c.outfitMain}" stroke="#ffffff" stroke-width="2"/>
+            <path d="M47 84 L73 84 L76 108 L44 108 Z" fill="${c.outfitAccent}" opacity="0.9"/>
+            <!-- Collar & Cute Button -->
+            <circle cx="60" cy="92" r="3" fill="${c.primary}"/>
+            <circle cx="60" cy="100" r="3" fill="${c.primary}"/>
+
+            <!-- Little Waving Arms -->
+            <path d="M40 86 Q28 92 32 100" stroke="#ffe0bd" stroke-width="6" stroke-linecap="round"/>
+            <path d="M80 86 Q92 92 88 100" stroke="#ffe0bd" stroke-width="6" stroke-linecap="round"/>
+
+            <!-- Kawaii Chibi Face -->
+            <circle cx="60" cy="58" r="24" fill="#ffe5d0" stroke="#f3c6a5" stroke-width="1.5"/>
+
+            <!-- Front Bangs Hair -->
+            <path d="M35 54 C35 33 47 24 60 24 C73 24 85 33 85 54 C80 44 72 41 66 47 C62 41 58 41 54 47 C48 41 40 44 35 54 Z" fill="${c.hairMain}"/>
+
+            <!-- Facial Expression -->
+            ${faceSvg}
+
+            <!-- Unique Fruit / Bakery Accessory -->
+            ${accessorySvg}
+          </svg>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       2. WEB AUDIO API — ORIGINAL PLAYFUL MUSIC & 13 DISTINCT SOUND EFFECTS
+       ========================================================================== */
+    const audioEngine = {
+      ctx: null,
+      musicOn: true,
+      sfxOn: true,
+      volume: 0.45,
+      musicTimer: null,
+      step: 0
+    };
+
+    function ensureAudioCtx() {
+      if (!audioEngine.ctx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioEngine.ctx = new Ctx();
+      }
+      if (audioEngine.ctx && audioEngine.ctx.state === 'suspended') {
+        audioEngine.ctx.resume();
+      }
+    }
+
+    function playNote(freq, dur = 0.16, wave = 'sine', gainMult = 0.25, delay = 0) {
+      if (wave === 'music' && !audioEngine.musicOn) return;
+      if (wave !== 'music' && !audioEngine.sfxOn) return;
+      ensureAudioCtx();
+      if (!audioEngine.ctx) return;
+
+      const osc = audioEngine.ctx.createOscillator();
+      const gain = audioEngine.ctx.createGain();
+      osc.type = wave === 'music' ? 'triangle' : wave;
+
+      const t0 = audioEngine.ctx.currentTime + delay;
+      osc.frequency.setValueAtTime(freq, t0);
+
+      const peak = Math.max(0.001, audioEngine.volume * gainMult);
+      gain.gain.setValueAtTime(peak, t0);
+      gain.gain.exponentialRampToValueAtTime(0.0005, t0 + dur);
+
+      osc.connect(gain);
+      gain.connect(audioEngine.ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    }
+
+    // Playful Original Fruit-Fantasy Music-Box Loop
+    const SWEET_MELODY = [
+      523.25, 659.25, 783.99, 1046.50, 880.00, 783.99, 659.25, 587.33,
+      659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 659.25, 523.25
+    ];
+
+    function startBgMusic() {
+      if (audioEngine.musicTimer) clearInterval(audioEngine.musicTimer);
+      audioEngine.musicTimer = setInterval(() => {
+        if (!audioEngine.musicOn) return;
+        const f = SWEET_MELODY[audioEngine.step % SWEET_MELODY.length];
+        playNote(f, 0.28, 'music', 0.13, 0);
+        audioEngine.step++;
+      }, 370);
+    }
+
+    // 13 Distinct Sound Effects
+    function playSfx(type) {
+      if (!audioEngine.sfxOn) return;
+      switch (type) {
+        case 'opening':
+          [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => playNote(f, 0.22, 'triangle', 0.28, i * 0.09));
+          break;
+        case 'click':
+          playNote(680, 0.07, 'sine', 0.22);
+          break;
+        case 'coin':
+          playNote(987.77, 0.09, 'sine', 0.28, 0);
+          playNote(1318.51, 0.17, 'sine', 0.28, 0.08);
+          break;
+        case 'star':
+          [587.33, 739.99, 880.00, 1174.66].forEach((f, i) => playNote(f, 0.16, 'triangle', 0.28, i * 0.07));
+          break;
+        case 'correct':
+          playNote(587.33, 0.12, 'sine', 0.3, 0);
+          playNote(880.00, 0.22, 'sine', 0.3, 0.1);
+          break;
+        case 'wrong':
+          playNote(311.13, 0.15, 'sawtooth', 0.2, 0);
+          playNote(233.08, 0.24, 'sawtooth', 0.2, 0.13);
+          break;
+        case 'chest':
+          [440, 554.37, 659.25, 880, 1108.73].forEach((f, i) => playNote(f, 0.16, 'triangle', 0.26, i * 0.07));
+          break;
+        case 'minigameWin':
+          [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, i) => playNote(f, 0.18, 'triangle', 0.3, i * 0.08));
+          break;
+        case 'worldComplete':
+          [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50].forEach((f, i) => playNote(f, 0.2, 'triangle', 0.32, i * 0.1));
+          break;
+        case 'portal':
+          [392.00, 493.88, 587.33, 783.99, 987.77].forEach((f, i) => playNote(f, 0.2, 'sine', 0.25, i * 0.08));
+          break;
+        case 'cake':
+          [659.25, 783.99, 987.77, 1318.51].forEach((f, i) => playNote(f, 0.17, 'triangle', 0.28, i * 0.08));
+          break;
+        case 'finalChallenge':
+          [440, 523.25, 659.25, 880].forEach((f, i) => playNote(f, 0.22, 'sawtooth', 0.22, i * 0.11));
+          break;
+        case 'certificate':
+          [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98].forEach((f, i) => playNote(f, 0.25, 'triangle', 0.32, i * 0.1));
+          break;
+      }
+    }
+
+    function toggleMusic() {
+      ensureAudioCtx();
+      audioEngine.musicOn = !audioEngine.musicOn;
+      if (audioEngine.musicOn) startBgMusic();
+      updateHud();
+      playSfx('click');
+    }
+
+    function toggleSfx() {
+      ensureAudioCtx();
+      audioEngine.sfxOn = !audioEngine.sfxOn;
+      updateHud();
+      if (audioEngine.sfxOn) playSfx('click');
+    }
+
+    function setVolume(val) {
+      audioEngine.volume = parseFloat(val);
+      playSfx('click');
+    }
+
+    /* ==========================================================================
+       3. CURRICULUM DATA (OBJECTIVES, 3 WORLDS, CHECKPOINTS, FINAL CHALLENGE)
+       ========================================================================== */
+    const LEARNING_OBJECTIVES = [
+      'Memahami konsep dasar limit fungsi aljabar.',
+      'Menentukan nilai limit menggunakan metode substitusi langsung.',
+      'Menyelesaikan limit fungsi aljabar menggunakan metode pemfaktoran.',
+      'Menyelesaikan limit fungsi aljabar menggunakan metode merasionalkan bentuk akar.',
+      'Menentukan metode penyelesaian yang tepat berdasarkan bentuk soal.'
+    ];
+
+    const WORLDS = [
+      {
+        id: 1,
+        name: 'WORLD 1 — BERRY VILLAGE',
+        shortName: 'Berry Village',
+        guideId: 'berry-belle',
+        gradient: 'from-pink-100 via-rose-50 to-red-100',
+        border: 'border-pink-400',
+        badgeBg: 'bg-pink-500',
+        topic: 'Metode Substitusi Langsung',
+        description: 'Desa stroberi yang manis dengan rumah buah mungil, taman bunga, dan jalan permen pastel.',
+        materialHtml: `
+          <div class="space-y-3 text-gray-700 text-sm sm:text-base leading-relaxed">
+            <p><strong>1. Pengertian Limit Fungsi:</strong> Limit fungsi aljabar adalah nilai yang didekati oleh suatu fungsi <strong>f(x)</strong> apabila variabel <strong>x</strong> mendekati suatu bilangan tertentu <strong>a</strong>.</p>
+            <div class="p-3 rounded-2xl bg-pink-50 border-2 border-pink-200 text-center font-display text-lg sm:text-xl text-pink-800">
+              <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → a</span></span> f(x) = L
+            </div>
+            <p><strong>2. Konsep & Langkah Substitusi Langsung:</strong></p>
+            <ol class="list-decimal list-inside space-y-1 text-xs sm:text-sm">
+              <li>Perhatikan bentuk fungsi <strong>f(x)</strong> dan nilai <strong>a</strong> yang didekati oleh <strong>x</strong>.</li>
+              <li>Substitusikan (gantikan) langsung variabel <strong>x</strong> dengan nilai <strong>a</strong>.</li>
+              <li>Hitung hasil operasinya. Jika diperoleh bilangan real terdefinisi (bukan bentuk tak tentu <strong>0/0</strong>), maka nilai itulah hasil limitnya.</li>
+            </ol>
+          </div>
+        `,
+        exampleHtml: `
+          <div class="p-4 rounded-2xl bg-white border-2 border-pink-200 space-y-2.5">
+            <div class="font-bold text-pink-700 text-sm">Contoh Soal:</div>
+            <div class="text-base sm:text-lg font-bold text-gray-800">
+              <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 2</span></span> (3x + 1)
+            </div>
+            <div class="pt-2 border-t border-pink-100 text-sm space-y-1 text-gray-700">
+              <p class="font-bold text-emerald-700">Pembahasan:</p>
+              <p>Substitusikan x = 2 ke dalam fungsi:</p>
+              <p>= 3(2) + 1</p>
+              <p>= 6 + 1 = <strong class="text-pink-600 text-lg">7</strong></p>
+              <p class="text-xs text-gray-500 italic">Jadi, hasilnya adalah 7.</p>
+            </div>
+          </div>
+        `,
+        miniGameTitle: 'BERRY MATCH',
+        miniGameSubtitle: 'Pasangkan kartu soal limit substitusi langsung dengan kartu jawaban yang benar!',
+        practices: [
+          {
+            questionHtml: '1. Tentukan nilai: <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 3</span></span> (2x + 4)',
+            options: ['A. 8', 'B. 9', 'C. 10', 'D. 12'],
+            correctIndex: 2,
+            explanation: 'Substitusikan x = 3 → 2(3) + 4 = 6 + 4 = 10. (Kunci: C)'
+          },
+          {
+            questionHtml: '2. Tentukan nilai: <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → -1</span></span> (x² + 2x + 5)',
+            options: ['A. 2', 'B. 3', 'C. 4', 'D. 5'],
+            correctIndex: 2,
+            explanation: 'Substitusikan x = -1 → (-1)² + 2(-1) + 5 = 1 - 2 + 5 = 4. (Kunci: C)'
+          }
+        ]
+      },
+      {
+        id: 2,
+        name: 'WORLD 2 — BLUEBERRY FOREST',
+        shortName: 'Blueberry Forest',
+        guideId: 'blueberry-bloom',
+        gradient: 'from-indigo-100 via-blue-50 to-purple-100',
+        border: 'border-indigo-400',
+        badgeBg: 'bg-indigo-600',
+        topic: 'Metode Pemfaktoran',
+        description: 'Hutan blueberry ajaib yang menyimpan peti-peti harta karun dan rahasia pemfaktoran aljabar.',
+        materialHtml: `
+          <div class="space-y-3 text-gray-700 text-sm sm:text-base leading-relaxed">
+            <p><strong>1. Kapan Metode Pemfaktoran Digunakan?</strong> Digunakan apabila substitusi langsung menghasilkan <strong>bentuk tak tentu 0/0</strong>.</p>
+            <div class="p-3 rounded-2xl bg-indigo-50 border-2 border-indigo-200 text-center font-bold text-indigo-800 text-sm sm:text-base">
+              Identitas Penting: a² - b² = (a - b)(a + b)
+            </div>
+            <p><strong>2. Langkah-Langkah Penyelesaian:</strong></p>
+            <ol class="list-decimal list-inside space-y-1 text-xs sm:text-sm">
+              <li>Uji substitusi langsung terlebih dahulu. Jika muncul bentuk tak tentu <strong>0/0</strong>, lanjutkan ke langkah pemfaktoran.</li>
+              <li>Faktorkan pembilang dan/atau penyebut sehingga muncul faktor pembuat nol yang sama (misalnya <strong>(x - a)</strong>).</li>
+              <li>Sederhanakan dengan mencoret faktor yang sama tersebut.</li>
+              <li>Substitusikan kembali nilai <strong>x = a</strong> ke bentuk yang sudah disederhanakan.</li>
+            </ol>
+          </div>
+        `,
+        exampleHtml: `
+          <div class="p-4 rounded-2xl bg-white border-2 border-indigo-200 space-y-2">
+            <div class="font-bold text-indigo-700 text-sm">Contoh Soal:</div>
+            <div class="text-base sm:text-lg font-bold text-gray-800">
+              <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 3</span></span>
+              <span class="math-frac"><span>x² - 9</span><span>x - 3</span></span>
+            </div>
+            <div class="pt-2 border-t border-indigo-100 text-sm space-y-1 text-gray-700">
+              <p class="font-bold text-emerald-700">Pembahasan:</p>
+              <p>Faktorkan pembilang: = <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 3</span></span> <span class="math-frac"><span>(x - 3)(x + 3)</span><span>x - 3</span></span></p>
+              <p>Sederhanakan: = <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 3</span></span> (x + 3)</p>
+              <p>Substitusikan x = 3: = 3 + 3 = <strong class="text-indigo-600 text-lg">6</strong></p>
+            </div>
+          </div>
+        `,
+        miniGameTitle: 'STRAWBERRY TREASURE HUNT',
+        miniGameSubtitle: 'Jelajahi Hutan Blueberry dan buka peti harta karun dengan memecahkan tantangan limit!',
+        practices: [
+          {
+            questionHtml: '1. Tentukan nilai: <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 4</span></span> <span class="math-frac"><span>x² - 16</span><span>x - 4</span></span>',
+            options: ['A. 4', 'B. 6', 'C. 8', 'D. 10'],
+            correctIndex: 2,
+            explanation: '= [(x - 4)(x + 4)] / (x - 4) = x + 4 → 4 + 4 = 8. (Kunci: C)'
+          },
+          {
+            questionHtml: '2. Tentukan nilai: <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 2</span></span> <span class="math-frac"><span>x² + x - 6</span><span>x - 2</span></span>',
+            options: ['A. 3', 'B. 4', 'C. 5', 'D. 6'],
+            correctIndex: 2,
+            explanation: '= [(x + 3)(x - 2)] / (x - 2) = x + 3 → 2 + 3 = 5. (Kunci: C)'
+          }
+        ]
+      },
+      {
+        id: 3,
+        name: 'WORLD 3 — LEMON GARDEN',
+        shortName: 'Lemon Garden',
+        guideId: 'lemon-lolly',
+        gradient: 'from-yellow-100 via-amber-50 to-lime-100',
+        border: 'border-amber-400',
+        badgeBg: 'bg-amber-500',
+        topic: 'Metode Merasionalkan Bentuk Akar',
+        description: 'Taman lemon pastel yang cerah dengan air mancur bunga dan dapur kue Fruit Bakery.',
+        materialHtml: `
+          <div class="space-y-3 text-gray-700 text-sm sm:text-base leading-relaxed">
+            <p><strong>1. Pengertian & Kapan Digunakan:</strong> Metode rasionalisasi digunakan ketika fungsi limit memuat <strong>bentuk akar</strong> (seperti <strong>√(x + p) - q</strong>) dan substitusi langsung menghasilkan <strong>0/0</strong>.</p>
+            <div class="p-3 rounded-2xl bg-amber-50 border-2 border-amber-200 text-xs sm:text-sm space-y-1">
+              <p class="font-bold text-amber-800">Bentuk Sekawan & Selisih Kuadrat:</p>
+              <p>Sekawan dari <strong>(√a - b)</strong> adalah <strong>(√a + b)</strong>, dengan identitas:</p>
+              <p class="font-extrabold text-amber-900 text-center">(a - b)(a + b) = a² - b²</p>
+            </div>
+            <p><strong>2. Langkah Penyelesaian:</strong> Kalikan pembilang dan penyebut dengan bentuk sekawan, gunakan selisih kuadrat untuk menghilangkan akar, coret faktor pembuat nol, lalu substitusikan nilai <strong>x</strong>.</p>
+          </div>
+        `,
+        exampleHtml: `
+          <div class="p-4 rounded-2xl bg-white border-2 border-amber-200 space-y-1.5">
+            <div class="font-bold text-amber-700 text-sm">Contoh Soal:</div>
+            <div class="text-base sm:text-lg font-bold text-gray-800">
+              <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 0</span></span>
+              <span class="math-frac"><span>√(x + 4) - 2</span><span>x</span></span>
+            </div>
+            <div class="pt-2 border-t border-amber-100 text-xs sm:text-sm space-y-1 text-gray-700">
+              <p class="font-bold text-emerald-700">Pembahasan:</p>
+              <p>Kalikan sekawan: = <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 0</span></span> <span class="math-frac"><span>(√(x + 4) - 2)(√(x + 4) + 2)</span><span>x(√(x + 4) + 2)</span></span></p>
+              <p>Selisih kuadrat: = <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 0</span></span> <span class="math-frac"><span>x + 4 - 4</span><span>x(√(x + 4) + 2)</span></span> = <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 0</span></span> <span class="math-frac"><span>1</span><span>√(x + 4) + 2</span></span></p>
+              <p>Substitusi x = 0: = <span class="math-frac"><span>1</span><span>2 + 2</span></span> = <strong class="text-amber-600 text-base">1/4</strong></p>
+            </div>
+          </div>
+        `,
+        miniGameTitle: 'BERRY BAKERY',
+        miniGameSubtitle: 'Bantu karakter menyelesaikan pesanan kue di Fruit Bakery dengan merasionalkan bentuk akar!',
+        practices: [
+          {
+            questionHtml: '1. Tentukan nilai: <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 0</span></span> <span class="math-frac"><span>√(x + 9) - 3</span><span>x</span></span>',
+            options: ['A. 1/3', 'B. 1/6', 'C. 1/9', 'D. 1/2'],
+            correctIndex: 1,
+            explanation: 'Kalikan sekawan → 1 / (√(x + 9) + 3) = 1 / (3 + 3) = 1/6. (Kunci: B)'
+          },
+          {
+            questionHtml: '2. Tentukan nilai: <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 0</span></span> <span class="math-frac"><span>√(x + 1) - 1</span><span>x</span></span>',
+            options: ['A. 1/2', 'B. 1', 'C. 2', 'D. 3'],
+            correctIndex: 0,
+            explanation: 'Kalikan sekawan → 1 / (√(x + 1) + 1) = 1 / (1 + 1) = 1/2. (Kunci: A)'
+          }
+        ]
+      }
+    ];
+
+    const CHECKPOINT_QUESTIONS = [
+      {
+        id: 'cp1',
+        questionHtml: 'Tentukan nilai: <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 4</span></span> (5x - 7)',
+        options: ['A. 11', 'B. 13', 'C. 15', 'D. 20'],
+        correctIndex: 1,
+        explanation: 'Substitusi langsung x = 4: 5(4) - 7 = 20 - 7 = 13.'
+      },
+      {
+        id: 'cp2',
+        questionHtml: 'Tentukan nilai: <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 2</span></span> <span class="math-frac"><span>x² - 4</span><span>x - 2</span></span>',
+        options: ['A. 0', 'B. 2', 'C. 4', 'D. 6'],
+        correctIndex: 2,
+        explanation: 'Faktorkan pembilang: (x - 2)(x + 2) / (x - 2) = x + 2 → 2 + 2 = 4.'
+      },
+      {
+        id: 'cp3',
+        questionHtml: 'Tentukan nilai: <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → -1</span></span> (3x² + 4)',
+        options: ['A. 1', 'B. 4', 'C. 7', 'D. 10'],
+        correctIndex: 2,
+        explanation: 'Substitusi x = -1: 3(-1)² + 4 = 3(1) + 4 = 7.'
+      },
+      {
+        id: 'cp4',
+        questionHtml: 'Tentukan nilai: <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 0</span></span> <span class="math-frac"><span>√(x + 25) - 5</span><span>x</span></span>',
+        options: ['A. 1/5', 'B. 1/10', 'C. 1/25', 'D. 5'],
+        correctIndex: 1,
+        explanation: 'Kalikan bentuk sekawan: 1 / (√(x + 25) + 5) = 1 / (5 + 5) = 1/10.'
+      },
+      {
+        id: 'cp5',
+        questionHtml: 'Tentukan nilai: <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 1</span></span> <span class="math-frac"><span>x² - 1</span><span>x - 1</span></span>',
+        options: ['A. 0', 'B. 1', 'C. 2', 'D. 3'],
+        correctIndex: 2,
+        explanation: 'Faktorkan: (x - 1)(x + 1) / (x - 1) = x + 1 = 1 + 1 = 2.'
+      }
+    ];
+
+    const FINAL_QUESTIONS = [
+      {
+        num: 1,
+        questionHtml: '<span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 2</span></span> (x² + 3x)',
+        options: ['A. 8', 'B. 9', 'C. 10', 'D. 12'],
+        correctIndex: 2,
+        explanation: 'Substitusi x = 2: 2² + 3(2) = 4 + 6 = 10. (Kunci: C)'
+      },
+      {
+        num: 2,
+        questionHtml: '<span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → -2</span></span> (2x² - x + 1)',
+        options: ['A. 7', 'B. 9', 'C. 10', 'D. 11'],
+        correctIndex: 3,
+        explanation: 'Substitusi x = -2: 2(-2)² - (-2) + 1 = 8 + 2 + 1 = 11. (Kunci: D)'
+      },
+      {
+        num: 3,
+        questionHtml: '<span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 5</span></span> <span class="math-frac"><span>x² - 25</span><span>x - 5</span></span>',
+        options: ['A. 5', 'B. 8', 'C. 10', 'D. 15'],
+        correctIndex: 2,
+        explanation: 'Faktorkan: (x - 5)(x + 5) / (x - 5) = x + 5 → 5 + 5 = 10. (Kunci: C)'
+      },
+      {
+        num: 4,
+        questionHtml: '<span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 1</span></span> <span class="math-frac"><span>x² - 4x + 3</span><span>x - 1</span></span>',
+        options: ['A. -3', 'B. -2', 'C. 2', 'D. 3'],
+        correctIndex: 1,
+        explanation: 'Faktorkan: (x - 1)(x - 3) / (x - 1) = x - 3 → 1 - 3 = -2. (Kunci: B)'
+      },
+      {
+        num: 5,
+        questionHtml: '<span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 3</span></span> <span class="math-frac"><span>x² + x - 12</span><span>x - 3</span></span>',
+        options: ['A. 5', 'B. 6', 'C. 7', 'D. 8'],
+        correctIndex: 2,
+        explanation: 'Faktorkan: (x + 4)(x - 3) / (x - 3) = x + 4 → 3 + 4 = 7. (Kunci: C)'
+      },
+      {
+        num: 6,
+        questionHtml: '<span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → -3</span></span> <span class="math-frac"><span>x² - 9</span><span>x + 3</span></span>',
+        options: ['A. -9', 'B. -6', 'C. 3', 'D. 6'],
+        correctIndex: 1,
+        explanation: 'Faktorkan: (x - 3)(x + 3) / (x + 3) = x - 3 → -3 - 3 = -6. (Kunci: B)'
+      },
+      {
+        num: 7,
+        questionHtml: '<span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 0</span></span> <span class="math-frac"><span>√(x + 4) - 2</span><span>x</span></span>',
+        options: ['A. 1/2', 'B. 1/4', 'C. 1/3', 'D. 1'],
+        correctIndex: 1,
+        explanation: 'Kalikan sekawan: 1 / (√(x + 4) + 2) = 1 / (2 + 2) = 1/4. (Kunci: B)'
+      },
+      {
+        num: 8,
+        questionHtml: '<span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 0</span></span> <span class="math-frac"><span>√(x + 16) - 4</span><span>x</span></span>',
+        options: ['A. 1/4', 'B. 1/8', 'C. 1/2', 'D. 1'],
+        correctIndex: 1,
+        explanation: 'Kalikan sekawan: 1 / (√(x + 16) + 4) = 1 / (4 + 4) = 1/8. (Kunci: B)'
+      },
+      {
+        num: 9,
+        questionHtml: '<span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 0</span></span> <span class="math-frac"><span>√(x + 5) - √5</span><span>x</span></span>',
+        options: ['A. 1/√5', 'B. 1/(2√5)', 'C. √5/2', 'D. 2√5'],
+        correctIndex: 1,
+        explanation: 'Kalikan sekawan: 1 / (√(x + 5) + √5) = 1 / (√5 + √5) = 1/(2√5). (Kunci: B)'
+      },
+      {
+        num: 10,
+        questionHtml: '<span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 0</span></span> <span class="math-frac"><span>√(2x + 1) - 1</span><span>x</span></span>',
+        options: ['A. 1/2', 'B. 1', 'C. 2', 'D. 4'],
+        correctIndex: 1,
+        explanation: 'Kalikan sekawan: [(2x + 1) - 1] / [x(√(2x + 1) + 1)] = 2 / (1 + 1) = 1. (Kunci: B)'
+      }
+    ];
+
+    /* ==========================================================================
+       4. CENTRALIZED GAME STATE & 30-SECOND ACTIVE TIMER
+       ========================================================================== */
+    const gameState = {
+      screen: 'opening',
+      player: { name: '', kelas: '', absen: '' },
+      selectedCharId: 'berry-belle',
+      characterMood: 'idle', // 'idle' | 'walk' | 'happy' | 'sad'
+      coins: 0, // Every 10 coins = 10 Game Points (1 coin = 1 Game Point)
+      stars: 0,
+      adventureHearts: 3,
+      unlockedWorld: 1,
+      completedWorlds: [],
+      worldProgress: {
+        1: { miniGameDone: false, practice1Done: false, practice2Done: false },
+        2: { miniGameDone: false, practice1Done: false, practice2Done: false },
+        3: { miniGameDone: false, practice1Done: false, practice2Done: false }
+      },
+      activeWorldId: 1,
+      worldTab: 'material', // 'material' | 'minigame' | 'practice'
+      activeSeconds: 0,
+      isTimerActive: false,
+      usedCheckpointIds: [],
+      checkpointOpen: false,
+      finalChallenge: {
+        hearts: 5,
+        currentIndex: 0,
+        correctCount: 0,
+        wrongCount: 0,
+        answered: false,
+        lastSelected: null,
+        completed: false
+      },
+      reflection: {
+        q1: 5, q2: 5, q3: 5, q4: 5, q5: 5,
+        q6: '', q7: '',
+        q8: 5,
+        submitted: false
+      }
+    };
+
+    // Active Gameplay Timer (Paused during materials, questions, and explanations)
+    setInterval(() => {
+      if (gameState.isTimerActive && !gameState.checkpointOpen) {
+        gameState.activeSeconds++;
+        updateTimerHud();
+        if (gameState.activeSeconds > 0 && gameState.activeSeconds % 30 === 0) {
+          triggerMathCheckpoint();
+        }
+      }
+    }, 1000);
+
+    function setTimerActive(active) {
+      gameState.isTimerActive = active;
+      updateTimerHud();
+    }
+
+    function updateTimerHud() {
+      const tEl = document.getElementById('hud-timer');
+      const bEl = document.getElementById('hud-timer-badge');
+      if (!tEl || !bEl) return;
+      const m = String(Math.floor(gameState.activeSeconds / 60)).padStart(2, '0');
+      const s = String(gameState.activeSeconds % 60).padStart(2, '0');
+      tEl.textContent = `${m}:${s}`;
+      if (gameState.isTimerActive && !gameState.checkpointOpen) {
+        bEl.textContent = 'AKTIF';
+        bEl.className = 'text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-800';
+      } else {
+        bEl.textContent = 'JEDA';
+        bEl.className = 'text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-amber-200 text-amber-800';
+      }
+    }
+
+    function setTemporaryMood(mood, durationMs = 2000) {
+      gameState.characterMood = mood;
+      updateHud();
+      setTimeout(() => {
+        gameState.characterMood = gameState.screen === 'map' ? 'walk' : 'idle';
+        updateHud();
+      }, durationMs);
+    }
+
+    function triggerMathCheckpoint() {
+      let pool = CHECKPOINT_QUESTIONS.filter(q => !gameState.usedCheckpointIds.includes(q.id));
+      if (pool.length === 0) {
+        gameState.usedCheckpointIds = [];
+        pool = [...CHECKPOINT_QUESTIONS];
+      }
+      const q = pool[Math.floor(Math.random() * pool.length)];
+      gameState.usedCheckpointIds.push(q.id);
+      gameState.checkpointOpen = true;
+      updateTimerHud();
+      playSfx('portal');
+
+      const body = document.getElementById('checkpoint-body');
+      body.innerHTML = `
+        <div class="p-4 rounded-2xl bg-pink-50 border-2 border-pink-200 text-center text-lg sm:text-xl font-bold text-gray-800 mb-4">
+          ${q.questionHtml}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="cp-opts">
+          ${q.options.map((opt, idx) => `
+            <button onclick="answerCheckpoint('${q.id}', ${idx})"
+                    class="p-3 rounded-xl bg-white hover:bg-pink-100 border-2 border-pink-200 font-bold text-gray-800 text-left transition">
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div id="cp-fb" class="hidden mt-4"></div>
+      `;
+      openModal('checkpoint-modal');
+    }
+
+    window.answerCheckpoint = function(qId, idx) {
+      const q = CHECKPOINT_QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+      const ok = idx === q.correctIndex;
+      const opts = document.getElementById('cp-opts');
+      opts.querySelectorAll('button').forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.correctIndex) b.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+        else if (i === idx && !ok) b.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+      });
+
+      if (ok) {
+        playSfx('correct');
+        setTemporaryMood('happy');
+        addCoins(10, 'Bonus Checkpoint!');
+      } else {
+        playSfx('wrong');
+        setTemporaryMood('sad');
+      }
+
+      const fb = document.getElementById('cp-fb');
+      fb.classList.remove('hidden');
+      fb.innerHTML = `
+        <div class="p-3.5 rounded-2xl border-2 ${ok ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'}">
+          <p class="font-display font-bold text-base">
+            ${ok ? '<i class="fa-solid fa-circle-check mr-1"></i> Jawaban Benar! (+10 Koin)' : '<i class="fa-solid fa-circle-xmark mr-1"></i> Jawaban Kurang Tepat!'}
+          </p>
+          <p class="text-xs sm:text-sm mt-1"><strong>Pembahasan:</strong> ${q.explanation}</p>
+        </div>
+        <button onclick="continueFromCheckpoint()" class="btn-candy w-full mt-4 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-display font-bold text-base">
+          Continue <i class="fa-solid fa-play ml-1"></i>
+        </button>
+      `;
+    };
+
+    window.continueFromCheckpoint = function() {
+      playSfx('click');
+      gameState.checkpointOpen = false;
+      closeModal('checkpoint-modal');
+      updateTimerHud();
+    };
+
+    /* ==========================================================================
+       5. REWARDS, HEARTS & NAVIGATION HELPERS
+       ========================================================================== */
+    function addCoins(amount, reason = '') {
+      gameState.coins += amount;
+      playSfx('coin');
+      updateHud();
+      showToast(`+${amount} Koin (${amount} Game Pts) ${reason ? '• ' + reason : ''}`, 'amber');
+    }
+
+    function addStars(amount, reason = '') {
+      gameState.stars += amount;
+      playSfx('star');
+      updateHud();
+      showToast(`+${amount} Bintang ${reason ? '• ' + reason : ''}`, 'purple');
+    }
+
+    function deductAdventureHeart(retryFnName = null) {
+      gameState.adventureHearts = Math.max(0, gameState.adventureHearts - 1);
+      playSfx('wrong');
+      setTemporaryMood('sad');
+      updateHud();
+
+      if (gameState.adventureHearts === 0) {
+        showMessage(
+          'Game Over — Hati Berry Habis! 💔',
+          'Jangan khawatir! Progres dunia dan materimu tetap tersimpan. Tekan <strong>Ulangi Tantangan</strong> untuk memulihkan 3 Hati Berry!',
+          gameState.selectedCharId,
+          'sad',
+          `<button onclick="retryAdventureChallenge(${retryFnName ? `'${retryFnName}'` : 'null'})" class="btn-candy px-6 py-2.5 rounded-2xl bg-rose-500 text-white font-display font-bold">
+            <i class="fa-solid fa-rotate-right mr-1"></i> Ulangi Tantangan
+          </button>`
+        );
+      }
+    }
+
+    window.retryAdventureChallenge = function(fnName) {
+      gameState.adventureHearts = 3;
+      gameState.characterMood = 'idle';
+      updateHud();
+      closeModal('message-modal');
+      playSfx('click');
+      if (fnName && typeof window[fnName] === 'function') {
+        window[fnName]();
+      } else {
+        renderScreen();
+      }
+    };
+
+    function showToast(text, color = 'amber') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const styles = {
+        amber: 'bg-amber-400 text-amber-950 border-amber-200',
+        purple: 'bg-purple-600 text-white border-purple-300',
+        pink: 'bg-pink-500 text-white border-pink-200'
+      };
+      el.className = `coin-toast px-4 py-2 rounded-full border-2 shadow-lg font-display font-bold text-xs sm:text-sm flex items-center gap-2 ${styles[color] || styles.amber}`;
+      el.innerHTML = `<i class="fa-solid fa-sparkles"></i> <span>${text}</span>`;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 1250);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function showMessage(title, text, charId = null, mood = 'happy', actionsHtml = null) {
+      document.getElementById('msg-title').textContent = title;
+      document.getElementById('msg-text').innerHTML = text;
+      const cid = charId || gameState.selectedCharId;
+      document.getElementById('msg-avatar').innerHTML = renderOriginalCharacterSVG(cid, 'w-20 h-20', mood);
+      document.getElementById('msg-actions').innerHTML = actionsHtml || `
+        <button onclick="closeModal('message-modal')" class="btn-candy px-6 py-2.5 rounded-2xl bg-pink-500 text-white font-display font-bold">
+          Lanjutkan
+        </button>
+      `;
+      openModal('message-modal');
+    }
+
+    function updateHud() {
+      const hud = document.getElementById('game-hud');
+      const hideScreens = ['opening', 'identity', 'character-select'];
+      if (hideScreens.includes(gameState.screen)) {
+        hud.classList.add('hidden');
+        return;
+      }
+      hud.classList.remove('hidden');
+
+      const c = CHARACTERS.find(item => item.id === gameState.selectedCharId) || CHARACTERS[0];
+      document.getElementById('hud-avatar').innerHTML = renderOriginalCharacterSVG(c.id, 'w-full h-full', gameState.characterMood);
+      document.getElementById('hud-player-name').textContent = gameState.player.name || 'Pemain';
+      document.getElementById('hud-char-name').textContent = c.name;
+      document.getElementById('hud-coins').textContent = `${gameState.coins} Koin`;
+      document.getElementById('hud-points').textContent = `${gameState.coins} Pts`;
+      document.getElementById('hud-stars').textContent = gameState.stars;
+
+      let heartsHtml = '';
+      for (let i = 1; i <= 3; i++) {
+        heartsHtml += i <= gameState.adventureHearts
+          ? '<i class="fa-solid fa-heart text-rose-500"></i>'
+          : '<i class="fa-regular fa-heart text-rose-300"></i>';
+      }
+      document.getElementById('hud-hearts').innerHTML = heartsHtml;
+
+      const mBtn = document.getElementById('hud-music-btn');
+      const sBtn = document.getElementById('hud-sfx-btn');
+      if (mBtn) mBtn.innerHTML = audioEngine.musicOn ? '<i class="fa-solid fa-music"></i>' : '<i class="fa-solid fa-volume-xmark text-gray-400"></i>';
+      if (sBtn) sBtn.innerHTML = audioEngine.sfxOn ? '<i class="fa-solid fa-volume-high"></i>' : '<i class="fa-solid fa-volume-off text-gray-400"></i>';
+    }
+
+    function navigateTo(screen) {
+      playSfx('click');
+      gameState.screen = screen;
+      gameState.characterMood = screen === 'map' ? 'walk' : 'idle';
+
+      // Active timer runs ONLY on Map exploration or active Mini Games (never while reading/answering)
+      const isActivePlay = screen === 'map' || (screen === 'world' && gameState.worldTab === 'minigame');
+      setTimerActive(isActivePlay);
+
+      updateHud();
+      renderScreen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ==========================================================================
+       6. ALL GAME SCREENS
+       ========================================================================== */
+    function renderScreen() {
+      const root = document.getElementById('app-root');
+      switch (gameState.screen) {
+        case 'opening': root.innerHTML = renderOpeningScreen(); break;
+        case 'identity': root.innerHTML = renderIdentityScreen(); break;
+        case 'character-select': root.innerHTML = renderCharacterSelectScreen(); break;
+        case 'main-menu': root.innerHTML = renderMainMenuScreen(); break;
+        case 'objectives': root.innerHTML = renderObjectivesScreen(); break;
+        case 'map': root.innerHTML = renderMapScreen(); break;
+        case 'world':
+          root.innerHTML = renderWorldScreen();
+          initWorldMiniGame();
+          break;
+        case 'collection': root.innerHTML = renderCollectionScreen(); break;
+        case 'sound-settings': root.innerHTML = renderSoundSettingsScreen(); break;
+        case 'final-challenge': root.innerHTML = renderFinalChallengeScreen(); break;
+        case 'results': root.innerHTML = renderResultsScreen(); break;
+        case 'reflection': root.innerHTML = renderReflectionScreen(); break;
+        case 'certificate': root.innerHTML = renderCertificateScreen(); break;
+      }
+    }
+
+    /* --- 1. OPENING SCREEN --- */
+    function renderOpeningScreen() {
+      return `
+        <section class="glass-card p-6 sm:p-10 text-center relative overflow-hidden animate-pop border-4 border-pink-300">
+          <!-- Illustrated Pastel Fruit Fantasy World Banner -->
+          <div class="relative rounded-3xl p-6 sm:p-8 bg-gradient-to-b from-sky-100 via-pink-100 to-emerald-100 border-2 border-pink-200 overflow-hidden mb-6">
+            <!-- Cute Fruit Houses, Hills & Candy Path Vector Backdrop -->
+            <svg class="absolute bottom-0 left-0 w-full h-28 opacity-75 pointer-events-none" viewBox="0 0 800 130" preserveAspectRatio="none">
+              <path d="M0,85 Q200,25 400,80 T800,65 L800,130 L0,130 Z" fill="#a7f3d0"/>
+              <path d="M0,100 Q260,60 520,95 T800,85 L800,130 L0,130 Z" fill="#6ee7b7"/>
+              <!-- Tiny Cute Berry House Silhouette -->
+              <rect x="95" y="55" width="38" height="32" rx="8" fill="#fda4af"/>
+              <path d="M88 58 Q114 28 140 58 Z" fill="#fb7185"/>
+              <rect x="655" y="50" width="42" height="34" rx="8" fill="#fde047"/>
+              <path d="M648 53 Q676 22 704 53 Z" fill="#facc15"/>
+            </svg>
+
+            <div class="relative z-10">
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border-2 border-pink-300 text-pink-700 font-display font-bold text-xs sm:text-sm shadow-sm mb-3">
+                <i class="fa-solid fa-sparkles text-amber-400"></i> GAME EDUKASI MATEMATIKA SMA KELAS XII • LIMIT FUNGSI ALJABAR
+              </span>
+
+              <h1 class="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-rose-600 via-pink-600 to-purple-600 drop-shadow-sm">
+                STRAWBERRY LIMIT LAND 🍓
+              </h1>
+              <p class="font-display text-lg sm:text-2xl font-bold text-pink-700 mt-1">
+                The Sweet Journey to Infinity
+              </p>
+              <p class="mt-2 inline-block px-4 py-1 rounded-full bg-pink-600 text-white font-bold text-xs tracking-wider shadow">
+                CREATED BY ARUNA DIANDRA
+              </p>
+
+              <!-- All 6 Original Kawaii Characters Animated -->
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3 max-w-3xl mx-auto mt-6">
+                ${CHARACTERS.map((c, idx) => `
+                  <div class="flex flex-col items-center animate-float" style="animation-delay:${idx * 0.22}s">
+                    ${renderOriginalCharacterSVG(c.id, 'w-16 h-16 sm:w-20 sm:h-20', 'happy')}
+                    <span class="mt-1 text-[10px] sm:text-xs font-extrabold text-gray-800 bg-white/90 px-2.5 py-0.5 rounded-full shadow-sm">
+                      ${c.name.split(' ')[0]}
+                    </span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Controls -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+            <button onclick="startOpeningGame()" class="btn-candy animate-pulse-glow w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-red-500 text-white font-display font-bold text-xl tracking-wide flex items-center justify-center gap-2.5">
+              <i class="fa-solid fa-play"></i> MULAI BERMAIN
+            </button>
+
+            <button onclick="openModal('howto-modal'); playSfx('click');" class="btn-candy w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-indigo-500 to-blue-500 text-white font-display font-bold text-lg flex items-center justify-center gap-2">
+              <i class="fa-solid fa-circle-question"></i> CARA BERMAIN
+            </button>
+
+            <button onclick="toggleMusic(); renderScreen();" class="btn-candy w-full sm:w-auto px-6 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-display font-bold text-lg flex items-center justify-center gap-2">
+              <i class="fa-solid ${audioEngine.musicOn ? 'fa-volume-high' : 'fa-volume-xmark'}"></i>
+              MUSIK: ${audioEngine.musicOn ? 'ON' : 'OFF'}
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    window.startOpeningGame = function() {
+      ensureAudioCtx();
+      playSfx('opening');
+      if (audioEngine.musicOn) startBgMusic();
+      navigateTo('identity');
+    };
+
+    /* --- 2. PLAYER IDENTITY FORM --- */
+    function renderIdentityScreen() {
+      return `
+        <section class="glass-card max-w-xl mx-auto w-full p-6 sm:p-8 animate-pop">
+          <div class="text-center mb-6">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-pink-100 text-pink-700 font-bold text-xs uppercase tracking-wider">
+              Tahap 1 • Identitas Petualang
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-pink-700 mt-2">Pengisian Identitas Pemain</h2>
+            <p class="text-xs sm:text-sm text-gray-600 mt-1">
+              Lengkapi identitasmu sebelum memilih karakter. Data ini digunakan sepanjang permainan dan ditampilkan pada sertifikat akhir!
+            </p>
+          </div>
+
+          <form onsubmit="submitPlayerIdentity(event)" class="space-y-4">
+            <div>
+              <label class="block font-display font-bold text-sm text-pink-800 mb-1">
+                <i class="fa-solid fa-user text-pink-500 mr-1.5"></i>Nama Lengkap
+              </label>
+              <input type="text" id="player-name" required value="${gameState.player.name}" placeholder="Masukkan nama lengkapmu..."
+                     class="w-full px-4 py-3 rounded-2xl border-2 border-pink-200 focus:border-pink-500 focus:outline-none bg-white font-semibold text-gray-800" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-display font-bold text-sm text-pink-800 mb-1">
+                  <i class="fa-solid fa-school text-pink-500 mr-1.5"></i>Kelas
+                </label>
+                <input type="text" id="player-kelas" required value="${gameState.player.kelas}" placeholder="Contoh: XII IPA 2"
+                       class="w-full px-4 py-3 rounded-2xl border-2 border-pink-200 focus:border-pink-500 focus:outline-none bg-white font-semibold text-gray-800" />
+              </div>
+
+              <div>
+                <label class="block font-display font-bold text-sm text-pink-800 mb-1">
+                  <i class="fa-solid fa-hashtag text-pink-500 mr-1.5"></i>Nomor Absen
+                </label>
+                <input type="text" id="player-absen" required value="${gameState.player.absen}" placeholder="Contoh: 14"
+                       class="w-full px-4 py-3 rounded-2xl border-2 border-pink-200 focus:border-pink-500 focus:outline-none bg-white font-semibold text-gray-800" />
+              </div>
+            </div>
+
+            <div class="pt-3 flex items-center justify-between gap-3">
+              <button type="button" onclick="navigateTo('opening')" class="px-5 py-3 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-display font-bold text-sm">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+              </button>
+              <button type="submit" class="btn-candy flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-display font-bold text-base sm:text-lg">
+                Pilih Karakter Original <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+          </form>
+        </section>
+      `;
+    }
+
+    window.submitPlayerIdentity = function(e) {
+      e.preventDefault();
+      const name = document.getElementById('player-name').value.trim();
+      const kelas = document.getElementById('player-kelas').value.trim();
+      const absen = document.getElementById('player-absen').value.trim();
+      if (!name || !kelas || !absen) return;
+      gameState.player = { name, kelas, absen };
+      navigateTo('character-select');
+    };
+
+    /* --- 3. ORIGINAL CHARACTER SELECTION --- */
+    function renderCharacterSelectScreen() {
+      return `
+        <section class="glass-card p-5 sm:p-8 animate-pop">
+          <div class="text-center max-w-2xl mx-auto mb-6">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-pink-100 text-pink-700 font-bold text-xs uppercase tracking-wider">
+              Tahap 2 • 6 Karakter Original Dunia Buah
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-pink-700 mt-1">Pilih Karakter Petualangmu</h2>
+            <p class="text-xs sm:text-sm text-gray-600 mt-1">
+              Karakter pilihanmu menjadi avatar selama petualangan dan menentukan desain warna <strong>Sertifikat Digital</strong> di akhir!
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            ${CHARACTERS.map(c => {
+              const selected = gameState.selectedCharId === c.id;
+              return `
+                <div class="rounded-3xl p-5 transition-all flex flex-col items-center text-center relative bg-white ${selected ? 'ring-4 ring-pink-400 scale-[1.02] shadow-xl' : 'hover:shadow-md'}"
+                     style="border: 3px solid ${c.border}; background: linear-gradient(180deg, ${c.softBg} 0%, #ffffff 60%);">
+                  ${selected ? `
+                    <span class="absolute -top-3 right-4 px-3 py-0.5 rounded-full bg-pink-600 text-white font-display font-bold text-xs shadow">
+                      <i class="fa-solid fa-check mr-1"></i> TERPILIH
+                    </span>
+                  ` : ''}
+
+                  ${renderOriginalCharacterSVG(c.id, 'w-28 h-28', selected ? 'happy' : 'idle')}
+
+                  <h3 class="font-display text-xl font-bold mt-2" style="color:${c.text}">${c.name}</h3>
+                  <span class="mt-1 px-3 py-0.5 rounded-full text-xs font-bold" style="background:${c.softBg}; color:${c.primary}; border:1px solid ${c.secondary}">
+                    ${c.fruitTheme} • ${c.specialty}
+                  </span>
+                  <p class="text-xs text-gray-600 mt-2.5 leading-relaxed flex-1">${c.personality}</p>
+
+                  <button onclick="chooseOriginalCharacter('${c.id}')"
+                          class="btn-candy w-full mt-4 py-2.5 rounded-2xl text-white font-display font-bold text-sm tracking-wide"
+                          style="background:${c.primary}">
+                    <i class="fa-solid fa-star mr-1"></i> PILIH KARAKTER INI
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    window.chooseOriginalCharacter = function(charId) {
+      gameState.selectedCharId = charId;
+      playSfx('star');
+      navigateTo('main-menu');
+    };
+
+    /* --- 4. MAIN MENU --- */
+    function renderMainMenuScreen() {
+      const playerChar = CHARACTERS.find(c => c.id === gameState.selectedCharId) || CHARACTERS[0];
+      return `
+        <section class="glass-card p-6 sm:p-8 animate-pop">
+          <!-- NPC Guide Banner: Berry Belle -->
+          <div class="rounded-3xl p-5 bg-gradient-to-r from-pink-100 via-rose-50 to-amber-50 border-2 border-pink-200 flex flex-col sm:flex-row items-center gap-4 mb-6">
+            <div class="flex-shrink-0">
+              ${renderOriginalCharacterSVG('berry-belle', 'w-24 h-24 sm:w-28 sm:h-28', 'happy')}
+            </div>
+            <div class="text-center sm:text-left flex-1">
+              <span class="inline-block px-3 py-0.5 rounded-full bg-pink-500 text-white font-bold text-xs mb-1">
+                Pemandu Menu Utama • Berry Belle
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-pink-800">
+                Halo, ${gameState.player.name}! 🍓
+              </h2>
+              <p class="text-xs sm:text-sm text-gray-700 mt-1 leading-relaxed">
+                Selamat datang di <strong>Strawberry Limit Land</strong>! Kamu bertualang bersama <strong>${playerChar.name}</strong> (Kelas ${gameState.player.kelas} • No. Absen ${gameState.player.absen}). Ayo baca <strong>Tujuan Pembelajaran</strong> terlebih dahulu sebelum menjelajahi dunia buah!
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <button onclick="navigateTo('objectives')" class="btn-candy p-5 rounded-3xl bg-gradient-to-br from-rose-500 to-pink-600 text-white text-left flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-2xl flex-shrink-0">
+                <i class="fa-solid fa-rocket"></i>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold uppercase text-pink-100">Mulai Petualangan</div>
+                <div class="font-display text-xl font-bold">START ADVENTURE</div>
+              </div>
+            </button>
+
+            <button onclick="navigateTo('objectives')" class="btn-candy p-5 rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white text-left flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-2xl flex-shrink-0">
+                <i class="fa-solid fa-bullseye"></i>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold uppercase text-emerald-100">Kompetensi Belajar</div>
+                <div class="font-display text-xl font-bold">TUJUAN PEMBELAJARAN</div>
+              </div>
+            </button>
+
+            <button onclick="openModal('howto-modal'); playSfx('click');" class="btn-candy p-5 rounded-3xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white text-left flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-2xl flex-shrink-0">
+                <i class="fa-solid fa-compass"></i>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold uppercase text-blue-100">Panduan Game</div>
+                <div class="font-display text-xl font-bold">CARA BERMAIN</div>
+              </div>
+            </button>
+
+            <button onclick="navigateTo('map')" class="btn-candy p-5 rounded-3xl bg-gradient-to-br from-purple-500 to-fuchsia-600 text-white text-left flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-2xl flex-shrink-0">
+                <i class="fa-solid fa-map-location-dot"></i>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold uppercase text-purple-100">Eksplorasi Dunia</div>
+                <div class="font-display text-xl font-bold">PETA PETUALANGAN</div>
+              </div>
+            </button>
+
+            <button onclick="navigateTo('collection')" class="btn-candy p-5 rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-white text-left flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-2xl flex-shrink-0">
+                <i class="fa-solid fa-trophy"></i>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold uppercase text-amber-100">Koin, Poin & Bintang</div>
+                <div class="font-display text-xl font-bold">MY COLLECTION</div>
+              </div>
+            </button>
+
+            <button onclick="navigateTo('sound-settings')" class="btn-candy p-5 rounded-3xl bg-gradient-to-br from-sky-500 to-cyan-600 text-white text-left flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-2xl flex-shrink-0">
+                <i class="fa-solid fa-sliders"></i>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold uppercase text-sky-100">Musik & Efek Suara</div>
+                <div class="font-display text-xl font-bold">SOUND SETTINGS</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-pink-100 flex justify-between items-center">
+            <button onclick="navigateTo('character-select')" class="px-4 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-700 font-bold text-xs sm:text-sm">
+              <i class="fa-solid fa-user-pen mr-1"></i> Ganti Karakter (${playerChar.name})
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    /* --- 5. LEARNING OBJECTIVES (TUJUAN PEMBELAJARAN) --- */
+    function renderObjectivesScreen() {
+      const themes = [
+        'from-pink-50 to-rose-50 border-pink-300 text-pink-900',
+        'from-indigo-50 to-blue-50 border-indigo-300 text-indigo-900',
+        'from-purple-50 to-fuchsia-50 border-purple-300 text-purple-900',
+        'from-amber-50 to-yellow-50 border-amber-300 text-amber-900',
+        'from-emerald-50 to-teal-50 border-emerald-300 text-emerald-900'
+      ];
+
+      return `
+        <section class="glass-card p-6 sm:p-8 animate-pop">
+          <div class="text-center max-w-2xl mx-auto mb-6">
+            <span class="inline-block px-4 py-1 rounded-full bg-pink-100 text-pink-700 font-bold text-xs uppercase tracking-wider">
+              Kompetensi Dasar & Tujuan Pembelajaran
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-pink-700 mt-2">Tujuan Pembelajaran</h2>
+            <p class="text-xs sm:text-sm text-gray-600 mt-1">
+              Setelah menyelesaikan game <strong>Strawberry Limit Land</strong>, peserta didik diharapkan mampu:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${LEARNING_OBJECTIVES.map((item, idx) => `
+              <div class="p-4 sm:p-5 rounded-3xl border-2 bg-gradient-to-br ${themes[idx]} flex items-start gap-3.5 shadow-sm ${idx === 4 ? 'md:col-span-2' : ''}">
+                <div class="w-10 h-10 rounded-2xl bg-white shadow flex items-center justify-center font-display font-extrabold text-lg flex-shrink-0">
+                  ${idx + 1}
+                </div>
+                <p class="font-bold text-sm sm:text-base leading-relaxed pt-1">${item}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="mt-7 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigateTo('main-menu')" class="px-5 py-3 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-display font-bold text-sm">
+              <i class="fa-solid fa-arrow-left mr-1"></i> Menu Utama
+            </button>
+            <button onclick="navigateTo('map')" class="btn-candy px-8 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-display font-bold text-base sm:text-lg">
+              Lanjut ke Peta Petualangan <i class="fa-solid fa-map ml-1.5"></i>
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    /* --- 6. INTERACTIVE MAP OF BERRY WORLD (WITH 5 THEMED AREAS) --- */
+    function renderMapScreen() {
+      const allWorldsDone = gameState.completedWorlds.length >= 3;
+      const playerChar = CHARACTERS.find(c => c.id === gameState.selectedCharId) || CHARACTERS[0];
+
+      return `
+        <section class="glass-card p-5 sm:p-8 animate-pop">
+          <!-- Map Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <span class="inline-block px-3.5 py-1 rounded-full bg-purple-100 text-purple-700 font-bold text-xs uppercase tracking-wider">
+                Peta Dunia Fantasi Buah
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-pink-700 mt-1">Peta Petualangan Berry World 🗺️</h2>
+              <p class="text-xs sm:text-sm text-gray-600">
+                Susuri <strong>Sweet Candy Path</strong> melewati <strong>Berry Village</strong>, <strong>Blueberry Forest</strong>, dan <strong>Lemon Garden & Fruit Bakery</strong>!
+              </p>
+            </div>
+            <div class="flex items-center gap-2 bg-pink-50 border-2 border-pink-200 px-3 py-1.5 rounded-2xl">
+              ${renderOriginalCharacterSVG(playerChar.id, 'w-10 h-10', 'walk')}
+              <div class="text-xs">
+                <div class="font-display font-bold text-pink-800">${playerChar.name}</div>
+                <div class="text-pink-600 font-semibold">Sedang Menjelajah</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decorative Sweet Candy Path & Landmarks Banner -->
+          <div class="mb-6 p-3.5 rounded-2xl bg-gradient-to-r from-pink-100 via-amber-50 to-sky-100 border-2 border-dashed border-pink-300 flex flex-wrap items-center justify-around gap-2 text-xs font-display font-bold text-pink-800">
+            <span><i class="fa-solid fa-candy-cane text-rose-500 mr-1"></i> Sweet Candy Path</span>
+            <span><i class="fa-solid fa-arrow-right text-pink-400"></i></span>
+            <span><i class="fa-solid fa-house-chimney text-pink-500 mr-1"></i> Berry Village</span>
+            <span><i class="fa-solid fa-arrow-right text-pink-400"></i></span>
+            <span><i class="fa-solid fa-tree text-indigo-500 mr-1"></i> Blueberry Forest</span>
+            <span><i class="fa-solid fa-arrow-right text-pink-400"></i></span>
+            <span><i class="fa-solid fa-cake-candles text-amber-500 mr-1"></i> Lemon Garden & Fruit Bakery</span>
+          </div>
+
+          <!-- 3 Sequential Worlds -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            ${WORLDS.map(w => {
+              const unlocked = w.id <= gameState.unlockedWorld;
+              const completed = gameState.completedWorlds.includes(w.id);
+              const prog = gameState.worldProgress[w.id];
+              const doneCount = [prog.miniGameDone, prog.practice1Done, prog.practice2Done].filter(Boolean).length;
+
+              return `
+                <div class="rounded-3xl p-5 bg-gradient-to-b ${w.gradient} ${w.border} border-2 flex flex-col justify-between transition-all ${unlocked ? 'shadow-md hover:-translate-y-1' : 'opacity-75 grayscale-[30%]'}">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="px-3 py-1 rounded-full ${w.badgeBg} text-white font-display font-bold text-xs">
+                        WORLD ${w.id}
+                      </span>
+                      ${completed
+                        ? '<span class="px-3 py-1 rounded-full bg-emerald-500 text-white font-bold text-xs"><i class="fa-solid fa-circle-check mr-1"></i>SELESAI</span>'
+                        : unlocked
+                          ? '<span class="px-3 py-1 rounded-full bg-white text-pink-700 font-bold text-xs border border-pink-200">TERBUKA</span>'
+                          : '<span class="px-3 py-1 rounded-full bg-gray-700 text-white font-bold text-xs"><i class="fa-solid fa-lock mr-1"></i>TERKUNCI</span>'
+                      }
+                    </div>
+
+                    <div class="flex items-center gap-3 my-3">
+                      ${renderOriginalCharacterSVG(w.guideId, 'w-16 h-16 flex-shrink-0', completed ? 'happy' : 'idle')}
+                      <div>
+                        <h3 class="font-display text-lg font-bold text-gray-900 leading-tight">${w.shortName}</h3>
+                        <p class="text-xs font-bold text-gray-600">Pemandu: ${CHARACTERS.find(c => c.id === w.guideId).name}</p>
+                      </div>
+                    </div>
+
+                    <div class="p-3 rounded-2xl bg-white/90 border border-white text-xs space-y-1.5">
+                      <div class="font-extrabold text-pink-700">${w.topic}</div>
+                      <p class="text-gray-600 leading-relaxed">${w.description}</p>
+                      <div class="pt-1 flex justify-between font-bold text-gray-700">
+                        <span>Mini Game: ${w.miniGameTitle}</span>
+                        <span>${doneCount}/3 Tahap</span>
+                      </div>
+                      <div class="w-full h-2 rounded-full bg-gray-200 overflow-hidden">
+                        <div class="h-full bg-emerald-500 transition-all" style="width:${(doneCount / 3) * 100}%"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mt-4">
+                    ${unlocked ? `
+                      <button onclick="openWorld(${w.id})" class="btn-candy w-full py-3 rounded-2xl ${w.badgeBg} text-white font-display font-bold text-sm sm:text-base">
+                        <i class="fa-solid fa-door-open mr-1.5"></i> ${completed ? 'Jelajahi Ulang' : 'Masuki ' + w.shortName}
+                      </button>
+                    ` : `
+                      <button disabled class="w-full py-3 rounded-2xl bg-gray-300 text-gray-600 font-display font-bold text-sm">
+                        <i class="fa-solid fa-lock mr-1"></i> Selesaikan World ${w.id - 1} Dahulu
+                      </button>
+                    `}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Final Challenge Gate -->
+          <div class="mt-7 p-5 sm:p-6 rounded-3xl border-3 ${allWorldsDone ? 'bg-gradient-to-r from-rose-500 via-pink-500 to-purple-600 text-white border-amber-300 shadow-xl' : 'bg-gray-100 border-gray-300 text-gray-600'} flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4 text-center md:text-left">
+              <div class="w-16 h-16 rounded-2xl ${allWorldsDone ? 'bg-white/20 text-yellow-300' : 'bg-gray-200 text-gray-400'} flex items-center justify-center text-3xl flex-shrink-0">
+                <i class="fa-solid fa-crown"></i>
+              </div>
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider ${allWorldsDone ? 'text-amber-200' : 'text-gray-500'}">
+                  Ujian Akhir • 10 Soal Limit Fungsi Aljabar (5 Hati Khusus)
+                </span>
+                <h3 class="font-display text-xl sm:text-2xl font-bold">FINAL CHALLENGE — THE SWEETEST TEST</h3>
+                <p class="text-xs sm:text-sm ${allWorldsDone ? 'text-pink-100' : 'text-gray-500'}">
+                  ${allWorldsDone
+                    ? 'Semua dunia telah selesai! Keenam karakter original siap menyemangatimu!'
+                    : 'Selesaikan ketiga dunia di atas untuk membuka gerbang Final Challenge.'}
+                </p>
+              </div>
+            </div>
+
+            <button onclick="beginFinalChallenge()" ${allWorldsDone ? '' : 'disabled'}
+                    class="btn-candy px-7 py-3.5 rounded-2xl font-display font-bold text-base flex-shrink-0 ${allWorldsDone ? 'bg-amber-400 text-amber-950 animate-pulse-glow' : 'bg-gray-300 text-gray-500'}">
+              <i class="fa-solid ${allWorldsDone ? 'fa-wand-sparkles' : 'fa-lock'} mr-1.5"></i>
+              ${allWorldsDone ? 'BUKA FINAL CHALLENGE' : 'TERKUNCI'}
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    window.openWorld = function(worldId) {
+      playSfx('portal');
+      gameState.activeWorldId = worldId;
+      gameState.worldTab = 'material';
+      navigateTo('world');
+    };
+
+    /* --- 7. WORLD SCREEN (MATERI, MINI GAME, 2 LATIHAN SOAL) --- */
+    function renderWorldScreen() {
+      const world = WORLDS.find(w => w.id === gameState.activeWorldId) || WORLDS[0];
+      const guide = CHARACTERS.find(c => c.id === world.guideId);
+      const prog = gameState.worldProgress[world.id];
+      const complete = prog.miniGameDone && prog.practice1Done && prog.practice2Done;
+
+      return `
+        <section class="glass-card p-5 sm:p-8 animate-pop">
+          <!-- World Guide Header -->
+          <div class="rounded-3xl p-4 sm:p-5 bg-gradient-to-r ${world.gradient} border-2 ${world.border} flex flex-col sm:flex-row items-center justify-between gap-4 mb-5">
+            <div class="flex items-center gap-3.5">
+              ${renderOriginalCharacterSVG(guide.id, 'w-20 h-20 flex-shrink-0', gameState.characterMood)}
+              <div>
+                <span class="px-3 py-0.5 rounded-full ${world.badgeBg} text-white font-display font-bold text-xs">
+                  ${world.name}
+                </span>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-gray-900 mt-1">${world.topic}</h2>
+                <p class="text-xs text-gray-700">Pemandu NPC: <strong>${guide.name}</strong> • ${world.description}</p>
+              </div>
+            </div>
+            <button onclick="navigateTo('map')" class="px-4 py-2 rounded-xl bg-white/90 hover:bg-white text-gray-800 font-bold text-xs sm:text-sm border border-gray-200 flex-shrink-0">
+              <i class="fa-solid fa-map mr-1"></i> Peta Dunia
+            </button>
+          </div>
+
+          <!-- 3 World Stage Tabs -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-6">
+            <button onclick="switchWorldStage('material')"
+                    class="p-3 rounded-2xl font-display font-bold text-xs sm:text-sm border-2 transition flex items-center justify-center gap-1.5 ${gameState.worldTab === 'material' ? 'bg-pink-500 text-white border-pink-600 shadow' : 'bg-white text-gray-700 border-pink-200 hover:bg-pink-50'}">
+              <i class="fa-solid fa-book-open"></i> <span>1. Materi & Contoh</span>
+            </button>
+
+            <button onclick="switchWorldStage('minigame')"
+                    class="p-3 rounded-2xl font-display font-bold text-xs sm:text-sm border-2 transition flex items-center justify-center gap-1.5 ${gameState.worldTab === 'minigame' ? 'bg-indigo-600 text-white border-indigo-700 shadow' : 'bg-white text-gray-700 border-indigo-200 hover:bg-indigo-50'}">
+              <i class="fa-solid fa-gamepad"></i> <span>2. Mini Game</span>
+              ${prog.miniGameDone ? '<i class="fa-solid fa-circle-check text-emerald-300"></i>' : ''}
+            </button>
+
+            <button onclick="switchWorldStage('practice')"
+                    class="p-3 rounded-2xl font-display font-bold text-xs sm:text-sm border-2 transition flex items-center justify-center gap-1.5 ${gameState.worldTab === 'practice' ? 'bg-emerald-600 text-white border-emerald-700 shadow' : 'bg-white text-gray-700 border-emerald-200 hover:bg-emerald-50'}">
+              <i class="fa-solid fa-pen-to-square"></i> <span>3. Latihan (2 Soal)</span>
+              ${(prog.practice1Done && prog.practice2Done) ? '<i class="fa-solid fa-circle-check text-yellow-300"></i>' : ''}
+            </button>
+          </div>
+
+          <!-- Stage Body -->
+          <div>
+            ${gameState.worldTab === 'material' ? renderMaterialStage(world) : ''}
+            ${gameState.worldTab === 'minigame' ? renderMiniGameStage(world) : ''}
+            ${gameState.worldTab === 'practice' ? renderPracticeStage(world) : ''}
+          </div>
+
+          ${complete ? `
+            <div class="mt-6 p-5 rounded-3xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+              <div>
+                <h4 class="font-display text-xl font-bold"><i class="fa-solid fa-star text-yellow-300 mr-1.5"></i> ${world.shortName} Selesai!</h4>
+                <p class="text-xs sm:text-sm text-emerald-100">
+                  ${world.id < 3 ? `Portal menuju World ${world.id + 1} kini telah terbuka!` : 'Ketiga dunia telah selesai! Final Challenge kini terbuka!'}
+                </p>
+              </div>
+              <button onclick="${world.id < 3 ? `openWorld(${world.id + 1})` : 'beginFinalChallenge()'}"
+                      class="btn-candy px-6 py-3 rounded-2xl bg-amber-400 text-amber-950 font-display font-bold text-sm sm:text-base flex-shrink-0">
+                ${world.id < 3 ? `Lanjut ke World ${world.id + 1} <i class="fa-solid fa-arrow-right ml-1"></i>` : 'Mulai Final Challenge <i class="fa-solid fa-crown ml-1"></i>'}
+              </button>
+            </div>
+          ` : ''}
+        </section>
+      `;
+    }
+
+    window.switchWorldStage = function(tab) {
+      playSfx('click');
+      gameState.worldTab = tab;
+      // Pause timer while reading material or answering practice; run ONLY during mini-game
+      setTimerActive(tab === 'minigame');
+      renderScreen();
+    };
+
+    function renderMaterialStage(world) {
+      return `
+        <div class="space-y-5">
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center gap-2">
+            <i class="fa-solid fa-pause-circle text-amber-600 text-base"></i>
+            <span>Timer checkpoint 30 detik dijeda otomatis selama kamu membaca materi ajar dan contoh soal.</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="p-5 rounded-3xl bg-white border-2 border-pink-100 shadow-sm">
+              <h3 class="font-display text-xl font-bold text-pink-700 mb-3">
+                <i class="fa-solid fa-book-open mr-1.5"></i> Materi Pembelajaran
+              </h3>
+              ${world.materialHtml}
+            </div>
+
+            <div class="p-5 rounded-3xl bg-pink-50/60 border-2 border-pink-100 shadow-sm">
+              <h3 class="font-display text-xl font-bold text-pink-700 mb-3">
+                <i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i> Contoh Soal & Pembahasan
+              </h3>
+              ${world.exampleHtml}
+            </div>
+          </div>
+
+          <div class="text-right">
+            <button onclick="switchWorldStage('minigame')" class="btn-candy px-7 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-blue-600 text-white font-display font-bold text-base">
+              Mainkan Mini Game: ${world.miniGameTitle} <i class="fa-solid fa-gamepad ml-1.5"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       8. THREE INTERACTIVE MINI GAMES (BERRY MATCH, TREASURE HUNT, BERRY BAKERY)
+       ========================================================================== */
+    function renderMiniGameStage(world) {
+      const prog = gameState.worldProgress[world.id];
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl bg-indigo-50 border-2 border-indigo-200">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-indigo-600">Mini Game World ${world.id}</span>
+              <h3 class="font-display text-xl font-bold text-indigo-900">${world.miniGameTitle}</h3>
+              <p class="text-xs text-indigo-700">${world.miniGameSubtitle}</p>
+            </div>
+            ${prog.miniGameDone ? '<span class="px-3.5 py-1.5 rounded-full bg-emerald-500 text-white font-display font-bold text-xs"><i class="fa-solid fa-check mr-1"></i>Selesai</span>' : ''}
+          </div>
+
+          <div id="minigame-container" class="p-4 sm:p-6 rounded-3xl bg-white border-2 border-pink-200 shadow-inner"></div>
+
+          <div class="text-right">
+            <button onclick="switchWorldStage('practice')" class="btn-candy px-7 py-3 rounded-2xl bg-emerald-600 text-white font-display font-bold text-sm sm:text-base">
+              Lanjut ke 2 Latihan Soal World ${world.id} <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function initWorldMiniGame() {
+      if (gameState.screen !== 'world' || gameState.worldTab !== 'minigame') return;
+      if (gameState.activeWorldId === 1) initBerryMatch();
+      if (gameState.activeWorldId === 2) initTreasureHunt();
+      if (gameState.activeWorldId === 3) initBerryBakery();
+    }
+
+    /* --- MINI GAME 1: BERRY MATCH --- */
+    let berryMatch = { selectedUid: null, matchedPairs: [], cards: [] };
+
+    window.initBerryMatch = function() {
+      const items = [
+        { pairId: 1, kind: 'q', text: 'lim x→2 (3x + 1)', explain: '3(2) + 1 = 7' },
+        { pairId: 1, kind: 'a', text: '7', explain: '3(2) + 1 = 7' },
+        { pairId: 2, kind: 'q', text: 'lim x→3 (2x + 4)', explain: '2(3) + 4 = 10' },
+        { pairId: 2, kind: 'a', text: '10', explain: '2(3) + 4 = 10' },
+        { pairId: 3, kind: 'q', text: 'lim x→-1 (x² + 2x + 5)', explain: '(-1)² + 2(-1) + 5 = 4' },
+        { pairId: 3, kind: 'a', text: '4', explain: '(-1)² + 2(-1) + 5 = 4' },
+        { pairId: 4, kind: 'q', text: 'lim x→2 (x² + 5)', explain: '2² + 5 = 9' },
+        { pairId: 4, kind: 'a', text: '9', explain: '2² + 5 = 9' }
+      ];
+      berryMatch.cards = items.map((x, idx) => ({ ...x, uid: idx, r: Math.random() })).sort((a, b) => a.r - b.r);
+      berryMatch.selectedUid = null;
+      berryMatch.matchedPairs = [];
+      renderBerryMatch();
+    };
+
+    function renderBerryMatch() {
+      const box = document.getElementById('minigame-container');
+      if (!box) return;
+      box.innerHTML = `
+        <div class="text-center mb-4 text-xs sm:text-sm font-bold text-pink-700">
+          Pilih kartu <strong>Soal Limit (Pink)</strong> lalu pasangkan dengan kartu <strong>Hasil Limit (Biru)</strong> yang tepat! (${berryMatch.matchedPairs.length}/4 Pasangan)
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          ${berryMatch.cards.map(card => {
+            const matched = berryMatch.matchedPairs.includes(card.pairId);
+            const selected = berryMatch.selectedUid === card.uid;
+            let cls = card.kind === 'q'
+              ? 'bg-pink-50 border-pink-300 text-pink-900 hover:bg-pink-100'
+              : 'bg-sky-50 border-sky-300 text-sky-900 hover:bg-sky-100';
+            if (selected) cls = 'bg-amber-100 border-amber-500 text-amber-950 ring-4 ring-amber-300 scale-105';
+            if (matched) cls = 'bg-emerald-100 border-emerald-500 text-emerald-900 opacity-90';
+
+            return `
+              <button onclick="pickBerryCard(${card.uid})" ${matched ? 'disabled' : ''}
+                      class="p-4 min-h-[92px] rounded-2xl border-2 font-display font-bold text-sm sm:text-base transition-all flex flex-col items-center justify-center text-center shadow-sm ${cls}">
+                <span class="text-[10px] uppercase opacity-75 mb-1">
+                  ${matched ? '<i class="fa-solid fa-sparkles text-emerald-600"></i> COCOK' : card.kind === 'q' ? 'SOAL' : 'JAWABAN'}
+                </span>
+                <span>${card.text}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    window.pickBerryCard = function(uid) {
+      playSfx('click');
+      const card = berryMatch.cards.find(c => c.uid === uid);
+      if (!card || berryMatch.matchedPairs.includes(card.pairId)) return;
+
+      if (berryMatch.selectedUid === null) {
+        berryMatch.selectedUid = uid;
+        renderBerryMatch();
+        return;
+      }
+      if (berryMatch.selectedUid === uid) {
+        berryMatch.selectedUid = null;
+        renderBerryMatch();
+        return;
+      }
+
+      const first = berryMatch.cards.find(c => c.uid === berryMatch.selectedUid);
+      if (first.pairId === card.pairId && first.kind !== card.kind) {
+        berryMatch.matchedPairs.push(card.pairId);
+        berryMatch.selectedUid = null;
+        playSfx('correct');
+        setTemporaryMood('happy', 1500);
+        addCoins(10, 'Pasangan Cocok!');
+        renderBerryMatch();
+
+        if (berryMatch.matchedPairs.length === 4) {
+          playSfx('minigameWin');
+          if (!gameState.worldProgress[1].miniGameDone) {
+            gameState.worldProgress[1].miniGameDone = true;
+            addStars(1, 'Bintang Berry Match');
+          }
+          showMessage('Berry Match Berhasil! 🍓', 'Semua pasangan soal dan jawaban limit berhasil dicocokkan! Kamu memperoleh koin dan +1 Bintang!', 'berry-belle', 'happy');
+          renderScreen();
+        }
+      } else {
+        const hintText = `${first.text} → ${first.explain}`;
+        berryMatch.selectedUid = null;
+        renderBerryMatch();
+        deductAdventureHeart('initBerryMatch');
+        if (gameState.adventureHearts > 0) {
+          showMessage('Pasangan Belum Cocok!', `Pembahasan singkat kartu pertamamu: <strong>${hintText}</strong>. Ayo coba pasangkan kembali!`, 'berry-belle', 'sad');
+        }
+      }
+    };
+
+    /* --- MINI GAME 2: STRAWBERRY TREASURE HUNT --- */
+    let treasureHunt = { chests: [], activeId: null };
+
+    window.initTreasureHunt = function() {
+      treasureHunt.chests = [
+        {
+          id: 1, title: 'Peti Sungai Blueberry', kind: 'math', opened: false,
+          questionHtml: '<span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 3</span></span> <span class="math-frac"><span>x² - 9</span><span>x - 3</span></span>',
+          options: ['3', '6', '9'], correctIndex: 1,
+          explain: 'Faktorkan (x - 3)(x + 3) / (x - 3) = x + 3 → 3 + 3 = 6.'
+        },
+        { id: 2, title: 'Peti Semak Peri', kind: 'bonus', opened: false, coins: 10 },
+        {
+          id: 3, title: 'Peti Pohon Kristal', kind: 'math', opened: false,
+          questionHtml: '<span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 4</span></span> <span class="math-frac"><span>x² - 16</span><span>x - 4</span></span>',
+          options: ['4', '8', '16'], correctIndex: 1,
+          explain: 'Faktorkan (x - 4)(x + 4) / (x - 4) = x + 4 → 4 + 4 = 8.'
+        },
+        {
+          id: 4, title: 'Peti Gua Pelangi', kind: 'math', opened: false,
+          questionHtml: '<span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 2</span></span> <span class="math-frac"><span>x² + x - 6</span><span>x - 2</span></span>',
+          options: ['3', '5', '6'], correctIndex: 1,
+          explain: 'Faktorkan (x + 3)(x - 2) / (x - 2) = x + 3 → 2 + 3 = 5.'
+        }
+      ];
+      treasureHunt.activeId = null;
+      renderTreasureHunt();
+    };
+
+    function renderTreasureHunt() {
+      const box = document.getElementById('minigame-container');
+      if (!box) return;
+      const openedMath = treasureHunt.chests.filter(c => c.kind === 'math' && c.opened).length;
+      const active = treasureHunt.chests.find(c => c.id === treasureHunt.activeId);
+
+      box.innerHTML = `
+        <div class="rounded-2xl p-4 bg-gradient-to-br from-indigo-100 via-blue-50 to-purple-50 border-2 border-indigo-200">
+          <p class="text-xs sm:text-sm font-bold text-indigo-900 mb-3">
+            Klik peti harta karun di Hutan Blueberry untuk membukanya! (${openedMath}/3 Peti Tantangan Terbuka)
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            ${treasureHunt.chests.map(ch => `
+              <button onclick="openTreasureChest(${ch.id})" ${ch.opened ? 'disabled' : ''}
+                      class="p-4 rounded-2xl border-2 text-center transition flex flex-col items-center justify-center ${ch.opened
+                        ? 'bg-emerald-50 border-emerald-400 text-emerald-900'
+                        : 'bg-amber-50 hover:bg-amber-100 border-amber-400 text-amber-950 hover:-translate-y-1 shadow-sm'}">
+                <i class="fa-solid ${ch.opened ? 'fa-box-open text-emerald-600' : 'fa-box text-amber-600'} text-3xl mb-2"></i>
+                <div class="font-display font-bold text-xs sm:text-sm">${ch.title}</div>
+                <div class="text-[11px] font-bold mt-1">${ch.opened ? 'Terbuka!' : 'Klik Buka'}</div>
+              </button>
+            `).join('')}
+          </div>
+
+          ${active ? `
+            <div class="mt-4 p-4 rounded-2xl bg-white border-2 border-indigo-400 animate-pop">
+              <div class="text-xs font-extrabold text-indigo-600 uppercase">${active.title}</div>
+              <div class="text-lg font-bold text-gray-800 my-2">${active.questionHtml}</div>
+              <div class="grid grid-cols-3 gap-2.5">
+                ${active.options.map((opt, idx) => `
+                  <button onclick="solveChest(${active.id}, ${idx})"
+                          class="py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-600 hover:text-white border-2 border-indigo-300 font-display font-bold text-base transition">
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    window.openTreasureChest = function(id) {
+      const ch = treasureHunt.chests.find(c => c.id === id);
+      if (!ch || ch.opened) return;
+      if (ch.kind === 'bonus') {
+        ch.opened = true;
+        treasureHunt.activeId = null;
+        playSfx('chest');
+        addCoins(10, 'Peti Bonus!');
+        renderTreasureHunt();
+        return;
+      }
+      playSfx('click');
+      treasureHunt.activeId = id;
+      renderTreasureHunt();
+    };
+
+    window.solveChest = function(id, idx) {
+      const ch = treasureHunt.chests.find(c => c.id === id);
+      if (!ch) return;
+      if (idx === ch.correctIndex) {
+        ch.opened = true;
+        treasureHunt.activeId = null;
+        playSfx('chest');
+        setTemporaryMood('happy', 1500);
+        addCoins(15, 'Harta Karun Terbuka!');
+        renderTreasureHunt();
+
+        if (treasureHunt.chests.filter(c => c.kind === 'math').every(c => c.opened)) {
+          playSfx('minigameWin');
+          if (!gameState.worldProgress[2].miniGameDone) {
+            gameState.worldProgress[2].miniGameDone = true;
+            addStars(1, 'Bintang Treasure Hunt');
+          }
+          showMessage('Strawberry Treasure Hunt Selesai! 🫐', 'Semua peti harta karun berhasil dibuka dan kamu meraih +1 Bintang!', 'blueberry-bloom', 'happy');
+          renderScreen();
+        }
+      } else {
+        deductAdventureHeart('initTreasureHunt');
+        if (gameState.adventureHearts > 0) {
+          showMessage('Petunjuk Pemfaktoran', `Belum tepat! Pembahasan: <strong>${ch.explain}</strong>`, 'blueberry-bloom', 'sad');
+        }
+      }
+    };
+
+    /* --- MINI GAME 3: BERRY BAKERY --- */
+    let berryBakery = { orderIdx: 0, doneOrders: [] };
+    const CAKE_ORDERS = [
+      {
+        cake: 'Lemon Blossom Tart',
+        questionHtml: 'Takaran sirup lemon: <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 0</span></span> <span class="math-frac"><span>√(x + 4) - 2</span><span>x</span></span>',
+        options: ['1/2', '1/4', '1/8'],
+        correctIndex: 1,
+        explain: 'Kalikan sekawan √(x+4) + 2 → 1 / (√4 + 2) = 1/4.'
+      },
+      {
+        cake: 'Strawberry Cream Cupcake',
+        questionHtml: 'Takaran krim stroberi: <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 0</span></span> <span class="math-frac"><span>√(x + 9) - 3</span><span>x</span></span>',
+        options: ['1/6', '1/3', '1/9'],
+        correctIndex: 0,
+        explain: 'Kalikan sekawan √(x+9) + 3 → 1 / (3 + 3) = 1/6.'
+      },
+      {
+        cake: 'Ginger Honey Roll',
+        questionHtml: 'Takaran madu jahe: <span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">x → 0</span></span> <span class="math-frac"><span>√(x + 1) - 1</span><span>x</span></span>',
+        options: ['1', '1/4', '1/2'],
+        correctIndex: 2,
+        explain: 'Kalikan sekawan √(x+1) + 1 → 1 / (1 + 1) = 1/2.'
+      }
+    ];
+
+    window.initBerryBakery = function() {
+      berryBakery.orderIdx = 0;
+      berryBakery.doneOrders = [];
+      renderBerryBakery();
+    };
+
+    function renderBerryBakery() {
+      const box = document.getElementById('minigame-container');
+      if (!box) return;
+      const ord = CAKE_ORDERS[berryBakery.orderIdx];
+
+      box.innerHTML = `
+        <div class="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-amber-50 via-yellow-50 to-pink-50 border-2 border-amber-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-amber-200">
+            <span class="font-display font-bold text-amber-900">
+              <i class="fa-solid fa-cake-candles text-pink-500 mr-1"></i> Pesanan Kue Fruit Bakery: ${berryBakery.doneOrders.length}/3 Selesai
+            </span>
+          </div>
+
+          ${berryBakery.doneOrders.length < 3 ? `
+            <div class="bg-white rounded-2xl p-4 border-2 border-amber-200">
+              <h4 class="font-display text-xl font-bold text-pink-700">${ord.cake}</h4>
+              <div class="my-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-base sm:text-lg font-bold text-gray-800 text-center">
+                ${ord.questionHtml}
+              </div>
+              <div class="grid grid-cols-3 gap-3">
+                ${ord.options.map((opt, idx) => `
+                  <button onclick="completeCakeOrder(${idx})"
+                          class="btn-candy py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-display font-bold text-base">
+                    <i class="fa-solid fa-spoon mr-1"></i> ${opt}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : `
+            <div class="text-center p-5 bg-white rounded-2xl border-2 border-emerald-300">
+              <i class="fa-solid fa-cake-candles text-4xl text-pink-500 mb-2"></i>
+              <h4 class="font-display text-xl font-bold text-emerald-700">Semua Kue Cantik Selesai Dihias!</h4>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    window.completeCakeOrder = function(idx) {
+      const ord = CAKE_ORDERS[berryBakery.orderIdx];
+      if (!ord) return;
+      if (idx === ord.correctIndex) {
+        playSfx('cake');
+        setTemporaryMood('happy', 1500);
+        berryBakery.doneOrders.push(berryBakery.orderIdx);
+        addCoins(15, `${ord.cake} Selesai!`);
+
+        if (berryBakery.doneOrders.length < 3) {
+          berryBakery.orderIdx++;
+          renderBerryBakery();
+        } else {
+          playSfx('minigameWin');
+          if (!gameState.worldProgress[3].miniGameDone) {
+            gameState.worldProgress[3].miniGameDone = true;
+            addStars(1, 'Bintang Berry Bakery');
+          }
+          renderBerryBakery();
+          showMessage('Berry Bakery Sukses! 🍋🍰', 'Ketiga pesanan kue selesai dipanggang dan dihias! Kamu mendapatkan +1 Bintang!', 'lemon-lolly', 'happy');
+          renderScreen();
+        }
+      } else {
+        deductAdventureHeart('initBerryBakery');
+        if (gameState.adventureHearts > 0) {
+          showMessage('Penjelasan Takaran Kue', `Takaran belum sesuai! Pembahasan: <strong>${ord.explain}</strong>`, 'lemon-lolly', 'sad');
+        }
+      }
+    };
+
+    /* ==========================================================================
+       9. WORLD PRACTICE QUESTIONS (2 PER WORLD)
+       ========================================================================== */
+    function renderPracticeStage(world) {
+      const prog = gameState.worldProgress[world.id];
+      return `
+        <div class="space-y-5">
+          ${world.practices.map((pq, pIdx) => {
+            const done = pIdx === 0 ? prog.practice1Done : prog.practice2Done;
+            return `
+              <div class="p-5 rounded-3xl bg-white border-2 ${done ? 'border-emerald-400' : 'border-pink-200'} shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-3 py-0.5 rounded-full bg-pink-100 text-pink-700 font-display font-bold text-xs">
+                    Latihan Soal ${pIdx + 1} dari 2
+                  </span>
+                  ${done ? '<span class="text-xs font-extrabold text-emerald-600"><i class="fa-solid fa-circle-check mr-1"></i>Benar</span>' : ''}
+                </div>
+                <div class="text-base sm:text-lg font-bold text-gray-800 my-3">${pq.questionHtml}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${pq.options.map((opt, oIdx) => `
+                    <button onclick="submitWorldPractice(${world.id}, ${pIdx}, ${oIdx})" ${done ? 'disabled' : ''}
+                            class="p-3 rounded-xl border-2 text-left font-bold transition ${done && oIdx === pq.correctIndex
+                              ? 'bg-emerald-100 border-emerald-500 text-emerald-900'
+                              : 'bg-pink-50/50 hover:bg-pink-100 border-pink-200 text-gray-800'}">
+                      ${opt}
+                    </button>
+                  `).join('')}
+                </div>
+                <div id="wp-fb-${world.id}-${pIdx}" class="${done ? '' : 'hidden'} mt-3 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs sm:text-sm">
+                  <strong>Pembahasan:</strong> ${pq.explanation}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    window.submitWorldPractice = function(worldId, pIdx, oIdx) {
+      const world = WORLDS.find(w => w.id === worldId);
+      const pq = world.practices[pIdx];
+      const prog = gameState.worldProgress[worldId];
+
+      if (oIdx === pq.correctIndex) {
+        playSfx('correct');
+        setTemporaryMood('happy', 1800);
+        if (pIdx === 0 && !prog.practice1Done) {
+          prog.practice1Done = true;
+          addCoins(15, 'Latihan 1 Benar');
+        }
+        if (pIdx === 1 && !prog.practice2Done) {
+          prog.practice2Done = true;
+          addCoins(15, 'Latihan 2 Benar');
+        }
+
+        if (prog.miniGameDone && prog.practice1Done && prog.practice2Done && !gameState.completedWorlds.includes(worldId)) {
+          gameState.completedWorlds.push(worldId);
+          addStars(1, `Menyelesaikan ${world.shortName}`);
+          addCoins(20, `Hadiah ${world.shortName}`);
+          playSfx('worldComplete');
+
+          if (worldId < 3) {
+            gameState.unlockedWorld = Math.max(gameState.unlockedWorld, worldId + 1);
+            showMessage(`${world.shortName} Selesai! 🌟`, `Selamat! Kamu menaklukkan ${world.name} dan membuka portal menuju <strong>World ${worldId + 1}</strong>!`, world.guideId, 'happy');
+          } else {
+            showMessage('Semua Dunia Selesai! 👑', 'Luar biasa! Ketiga dunia telah diselesaikan. Gerbang <strong>FINAL CHALLENGE</strong> kini telah terbuka!', world.guideId, 'happy');
+          }
+        } else if (!prog.miniGameDone && prog.practice1Done && prog.practice2Done) {
+          showMessage('Latihan Selesai!', `Kedua latihan soal sudah benar! Selesaikan juga <strong>Mini Game (${world.miniGameTitle})</strong> di tab ke-2 agar dunia ini selesai 100%.`, world.guideId, 'happy');
+        }
+        renderScreen();
+      } else {
+        deductAdventureHeart();
+        const fb = document.getElementById(`wp-fb-${worldId}-${pIdx}`);
+        if (fb) {
+          fb.classList.remove('hidden');
+          fb.className = 'mt-3 p-3.5 rounded-2xl bg-rose-50 border border-rose-300 text-rose-900 text-xs sm:text-sm';
+          fb.innerHTML = '<strong>Jawaban Belum Tepat!</strong> Periksa kembali langkah penyelesaiannya dan pilih jawaban yang benar.';
+        }
+      }
+    };
+
+    /* ==========================================================================
+       10. MY COLLECTION & SOUND SETTINGS
+       ========================================================================== */
+    function renderCollectionScreen() {
+      const char = CHARACTERS.find(c => c.id === gameState.selectedCharId) || CHARACTERS[0];
+      return `
+        <section class="glass-card p-6 sm:p-8 animate-pop">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-pink-700">
+                <i class="fa-solid fa-trophy text-amber-400 mr-2"></i>My Collection
+              </h2>
+              <p class="text-xs sm:text-sm text-gray-600">Setiap 10 Koin bernilai 10 Game Points (terpisah dari Math Score).</p>
+            </div>
+            <button onclick="navigateTo('main-menu')" class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs sm:text-sm">
+              <i class="fa-solid fa-arrow-left mr-1"></i> Menu
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            <div class="p-5 rounded-3xl bg-amber-50 border-2 border-amber-300 text-center">
+              <i class="fa-solid fa-coins text-4xl text-amber-500 mb-2"></i>
+              <div class="font-display text-3xl font-extrabold text-amber-800">${gameState.coins}</div>
+              <div class="text-xs font-bold text-amber-700 uppercase">Total Koin Berry</div>
+            </div>
+            <div class="p-5 rounded-3xl bg-pink-50 border-2 border-pink-300 text-center">
+              <i class="fa-solid fa-bolt text-4xl text-pink-500 mb-2"></i>
+              <div class="font-display text-3xl font-extrabold text-pink-800">${gameState.coins}</div>
+              <div class="text-xs font-bold text-pink-700 uppercase">Total Game Points</div>
+            </div>
+            <div class="p-5 rounded-3xl bg-purple-50 border-2 border-purple-300 text-center">
+              <i class="fa-solid fa-star text-4xl text-yellow-400 mb-2"></i>
+              <div class="font-display text-3xl font-extrabold text-purple-800">${gameState.stars}</div>
+              <div class="text-xs font-bold text-purple-700 uppercase">Total Bintang</div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-3xl bg-white border-2 border-pink-100 flex items-center gap-4">
+            ${renderOriginalCharacterSVG(char.id, 'w-20 h-20 flex-shrink-0', 'happy')}
+            <div>
+              <div class="text-xs font-bold text-pink-500 uppercase">Avatar Aktif</div>
+              <div class="font-display text-xl font-bold text-pink-800">${char.name}</div>
+              <p class="text-xs text-gray-600">${char.personality}</p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSoundSettingsScreen() {
+      return `
+        <section class="glass-card max-w-xl mx-auto w-full p-6 sm:p-8 animate-pop">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-pink-700">
+              <i class="fa-solid fa-sliders text-sky-500 mr-2"></i>Sound Settings
+            </h2>
+            <button onclick="navigateTo('main-menu')" class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs sm:text-sm">
+              <i class="fa-solid fa-arrow-left mr-1"></i> Menu
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-sky-50 border-2 border-sky-200 flex items-center justify-between">
+              <div>
+                <h4 class="font-display font-bold text-sky-900">Music On/Off</h4>
+                <p class="text-xs text-sky-700">Musik latar original dunia buah yang ceria & playful</p>
+              </div>
+              <button onclick="toggleMusic(); renderScreen();" class="btn-candy px-5 py-2.5 rounded-xl font-display font-bold text-sm text-white ${audioEngine.musicOn ? 'bg-sky-500' : 'bg-gray-400'}">
+                ${audioEngine.musicOn ? 'MUSIC ON' : 'MUSIC OFF'}
+              </button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-200 flex items-center justify-between">
+              <div>
+                <h4 class="font-display font-bold text-amber-900">Sound Effect On/Off</h4>
+                <p class="text-xs text-amber-700">13 efek suara interaktif (koin, bintang, peti, kue, portal)</p>
+              </div>
+              <button onclick="toggleSfx(); renderScreen();" class="btn-candy px-5 py-2.5 rounded-xl font-display font-bold text-sm text-white ${audioEngine.sfxOn ? 'bg-amber-500' : 'bg-gray-400'}">
+                ${audioEngine.sfxOn ? 'SFX ON' : 'SFX OFF'}
+              </button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-pink-50 border-2 border-pink-200">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="font-display font-bold text-pink-900">Pengaturan Volume</h4>
+                <span class="font-display font-bold text-pink-600">${Math.round(audioEngine.volume * 100)}%</span>
+              </div>
+              <input type="range" min="0" max="1" step="0.05" value="${audioEngine.volume}" oninput="setVolume(this.value); renderScreen();"
+                     class="w-full accent-pink-500 cursor-pointer" />
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* ==========================================================================
+       11. FINAL CHALLENGE — 10 QUESTIONS & 5 DEDICATED HEARTS
+       ========================================================================== */
+    window.beginFinalChallenge = function() {
+      playSfx('finalChallenge');
+      gameState.finalChallenge = {
+        hearts: 5,
+        currentIndex: 0,
+        correctCount: 0,
+        wrongCount: 0,
+        answered: false,
+        lastSelected: null,
+        completed: false
+      };
+      navigateTo('final-challenge');
+    };
+
+    function renderFinalChallengeScreen() {
+      const fc = gameState.finalChallenge;
+      const q = FINAL_QUESTIONS[fc.currentIndex];
+
+      let heartsHtml = '';
+      for (let i = 1; i <= 5; i++) {
+        heartsHtml += i <= fc.hearts
+          ? '<i class="fa-solid fa-heart text-rose-500 text-lg"></i>'
+          : '<i class="fa-regular fa-heart text-rose-300 text-lg"></i>';
+      }
+
+      return `
+        <section class="glass-card p-5 sm:p-8 animate-pop border-4 border-pink-400">
+          <!-- All 6 Original Characters Cheering -->
+          <div class="rounded-3xl p-4 bg-gradient-to-r from-pink-100 via-purple-100 to-amber-100 border-2 border-pink-200 mb-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div>
+                <span class="px-3 py-0.5 rounded-full bg-rose-600 text-white font-display font-bold text-xs uppercase">
+                  Final Challenge • The Sweetest Test
+                </span>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-pink-800 mt-1">
+                  Soal ${fc.currentIndex + 1} dari ${FINAL_QUESTIONS.length}
+                </h2>
+              </div>
+              <div class="bg-white px-4 py-2 rounded-2xl border-2 border-rose-200 flex items-center gap-2 shadow-sm">
+                <span class="text-xs font-extrabold text-rose-700 uppercase">Hati Final:</span>
+                <div class="flex gap-1">${heartsHtml}</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto py-1">
+              ${CHARACTERS.map(c => `
+                <div class="flex items-center gap-1.5 bg-white/90 px-2.5 py-1 rounded-full border border-pink-200 flex-shrink-0">
+                  ${renderOriginalCharacterSVG(c.id, 'w-7 h-7', 'happy')}
+                  <span class="text-[11px] font-bold text-gray-700">${c.name.split(' ')[0]}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 rounded-3xl bg-white border-2 border-pink-200 shadow-sm">
+            <div class="text-sm font-bold text-pink-600 mb-1">Tentukan nilai limit berikut:</div>
+            <div class="text-xl sm:text-2xl font-bold text-gray-900 my-3">${q.questionHtml}</div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+              ${q.options.map((opt, idx) => {
+                let cls = 'bg-pink-50/60 hover:bg-pink-100 border-pink-200 text-gray-800';
+                if (fc.answered) {
+                  if (idx === q.correctIndex) cls = 'bg-emerald-100 border-emerald-500 text-emerald-950 ring-2 ring-emerald-400';
+                  else if (idx === fc.lastSelected) cls = 'bg-rose-100 border-rose-500 text-rose-950';
+                  else cls = 'bg-gray-50 border-gray-200 text-gray-400';
+                }
+                return `
+                  <button onclick="answerFinalQ(${idx})" ${fc.answered ? 'disabled' : ''}
+                          class="p-4 rounded-2xl border-2 text-left font-bold text-base transition ${cls}">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${fc.answered ? `
+              <div class="mt-5 p-4 rounded-2xl border-2 ${fc.lastSelected === q.correctIndex ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'} animate-pop">
+                <p class="font-display font-bold text-base">
+                  ${fc.lastSelected === q.correctIndex
+                    ? '<i class="fa-solid fa-circle-check mr-1"></i> Jawaban Benar!'
+                    : '<i class="fa-solid fa-circle-xmark mr-1"></i> Jawaban Salah! (-1 Hati Final)'}
+                </p>
+                <p class="text-xs sm:text-sm mt-1"><strong>Pembahasan:</strong> ${q.explanation}</p>
+              </div>
+
+              <div class="mt-5 text-right">
+                ${fc.hearts === 0 ? `
+                  <button onclick="beginFinalChallenge()" class="btn-candy px-7 py-3.5 rounded-2xl bg-rose-600 text-white font-display font-bold text-base">
+                    <i class="fa-solid fa-rotate-right mr-1.5"></i> Ulangi Final Challenge
+                  </button>
+                ` : `
+                  <button onclick="proceedFinalQ()" class="btn-candy px-8 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 text-white font-display font-bold text-base">
+                    ${fc.currentIndex < FINAL_QUESTIONS.length - 1 ? 'Soal Berikutnya <i class="fa-solid fa-arrow-right ml-1.5"></i>' : 'Lihat Hasil Permainan <i class="fa-solid fa-award ml-1.5"></i>'}
+                  </button>
+                `}
+              </div>
+            ` : ''}
+          </div>
+        </section>
+      `;
+    }
+
+    window.answerFinalQ = function(idx) {
+      const fc = gameState.finalChallenge;
+      if (fc.answered) return;
+      const q = FINAL_QUESTIONS[fc.currentIndex];
+      fc.answered = true;
+      fc.lastSelected = idx;
+
+      if (idx === q.correctIndex) {
+        fc.correctCount++;
+        playSfx('correct');
+        setTemporaryMood('happy', 1500);
+        addCoins(10, 'Final Challenge Benar');
+      } else {
+        fc.wrongCount++;
+        fc.hearts = Math.max(0, fc.hearts - 1);
+        playSfx('wrong');
+        setTemporaryMood('sad', 1500);
+      }
+      renderScreen();
+    };
+
+    window.proceedFinalQ = function() {
+      const fc = gameState.finalChallenge;
+      if (fc.currentIndex < FINAL_QUESTIONS.length - 1) {
+        fc.currentIndex++;
+        fc.answered = false;
+        fc.lastSelected = null;
+        playSfx('click');
+        renderScreen();
+      } else {
+        fc.completed = true;
+        playSfx('worldComplete');
+        navigateTo('results');
+      }
+    };
+
+    /* ==========================================================================
+       12. RESULTS PAGE (GAME PERFORMANCE VS. MATH PERFORMANCE)
+       ========================================================================== */
+    function evaluateMathScore(correctCount) {
+      const score = (correctCount / 10) * 100;
+      if (score === 100) return { score, label: 'Excellent', badge: 'bg-emerald-500 text-white' };
+      if (score >= 80) return { score, label: 'Very Good', badge: 'bg-sky-500 text-white' };
+      if (score >= 60) return { score, label: 'Good', badge: 'bg-indigo-500 text-white' };
+      if (score >= 40) return { score, label: 'Keep Learning', badge: 'bg-amber-500 text-white' };
+      return { score, label: 'Keep Practicing', badge: 'bg-rose-500 text-white' };
+    }
+
+    function renderResultsScreen() {
+      const fc = gameState.finalChallenge;
+      const char = CHARACTERS.find(c => c.id === gameState.selectedCharId) || CHARACTERS[0];
+      const evalRes = evaluateMathScore(fc.correctCount);
+
+      return `
+        <section class="glass-card p-6 sm:p-8 animate-pop">
+          <div class="rounded-3xl p-5 bg-gradient-to-r from-pink-100 via-rose-50 to-amber-50 border-2 border-pink-300 flex flex-col sm:flex-row items-center gap-4 mb-6">
+            ${renderOriginalCharacterSVG('berry-belle', 'w-24 h-24 flex-shrink-0', 'happy')}
+            <div class="text-center sm:text-left">
+              <span class="px-3 py-0.5 rounded-full bg-pink-600 text-white font-bold text-xs">Hasil Petualangan & Evaluasi</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-pink-800 mt-1">
+                Hebat Sekali, ${gameState.player.name}! 🎉
+              </h2>
+              <p class="text-xs sm:text-sm text-gray-700 mt-1">
+                Berikut adalah hasil lengkap permainanmu yang dipisahkan antara <strong>Game Performance</strong> dan <strong>Math Performance</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- GAME PERFORMANCE -->
+            <div class="p-5 sm:p-6 rounded-3xl bg-amber-50/70 border-2 border-amber-300">
+              <h3 class="font-display text-xl font-bold text-amber-900 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-gamepad text-amber-500"></i> GAME PERFORMANCE
+              </h3>
+              <div class="space-y-3 text-sm sm:text-base">
+                <div class="flex justify-between p-3 rounded-2xl bg-white border border-amber-200">
+                  <span class="font-bold text-gray-600">Total Koin</span>
+                  <span class="font-display font-extrabold text-amber-600">${gameState.coins} Koin</span>
+                </div>
+                <div class="flex justify-between p-3 rounded-2xl bg-white border border-amber-200">
+                  <span class="font-bold text-gray-600">Total Game Points</span>
+                  <span class="font-display font-extrabold text-pink-600">${gameState.coins} Pts</span>
+                </div>
+                <div class="flex justify-between p-3 rounded-2xl bg-white border border-amber-200">
+                  <span class="font-bold text-gray-600">Dunia Diselesaikan</span>
+                  <span class="font-display font-extrabold text-emerald-600">${gameState.completedWorlds.length} / 3 Dunia</span>
+                </div>
+                <div class="flex justify-between p-3 rounded-2xl bg-white border border-amber-200">
+                  <span class="font-bold text-gray-600">Jumlah Bintang</span>
+                  <span class="font-display font-extrabold text-purple-600">${gameState.stars} Bintang</span>
+                </div>
+                <div class="flex justify-between p-3 rounded-2xl bg-white border border-amber-200">
+                  <span class="font-bold text-gray-600">Karakter Pilihan</span>
+                  <span class="font-display font-extrabold text-pink-800">${char.name}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- MATH PERFORMANCE -->
+            <div class="p-5 sm:p-6 rounded-3xl bg-indigo-50/70 border-2 border-indigo-300 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-xl font-bold text-indigo-900 mb-4 flex items-center gap-2">
+                  <i class="fa-solid fa-square-root-variable text-indigo-600"></i> MATH PERFORMANCE
+                </h3>
+                <div class="space-y-3 text-sm sm:text-base">
+                  <div class="flex justify-between p-3 rounded-2xl bg-white border border-indigo-200">
+                    <span class="font-bold text-gray-600">Jumlah Jawaban Benar</span>
+                    <span class="font-display font-extrabold text-emerald-600">${fc.correctCount} / 10 Soal</span>
+                  </div>
+                  <div class="flex justify-between p-3 rounded-2xl bg-white border border-indigo-200">
+                    <span class="font-bold text-gray-600">Jumlah Jawaban Salah</span>
+                    <span class="font-display font-extrabold text-rose-600">${fc.wrongCount} Soal</span>
+                  </div>
+                  <div class="flex justify-between items-center p-4 rounded-2xl bg-white border-2 border-indigo-300">
+                    <span class="font-bold text-gray-700">Math Score</span>
+                    <span class="font-display text-3xl font-extrabold text-indigo-700">${evalRes.score}</span>
+                  </div>
+                  <div class="flex justify-between items-center p-3.5 rounded-2xl bg-white border border-indigo-200">
+                    <span class="font-bold text-gray-600">Predikat Hasil Belajar</span>
+                    <span class="px-4 py-1 rounded-full font-display font-bold text-sm ${evalRes.badge}">${evalRes.label}</span>
+                  </div>
+                </div>
+              </div>
+              <p class="mt-3 text-[11px] text-indigo-800/80 bg-white/80 p-2.5 rounded-xl">
+                Skala Predikat: 100 = Excellent • 80–90 = Very Good • 60–70 = Good • 40–50 = Keep Learning • 0–30 = Keep Practicing.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-7 text-center">
+            <button onclick="navigateTo('reflection')" class="btn-candy px-9 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-display font-bold text-lg">
+              Isi Refleksi Pembelajaran <i class="fa-solid fa-heart ml-1.5"></i>
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    /* ==========================================================================
+       13. REFLECTION PAGE (8 QUESTIONS)
+       ========================================================================== */
+    function renderReflectionScreen() {
+      const scales = [
+        { val: 1, text: '1 - Sangat Tidak Setuju' },
+        { val: 2, text: '2 - Tidak Setuju' },
+        { val: 3, text: '3 - Netral' },
+        { val: 4, text: '4 - Setuju' },
+        { val: 5, text: '5 - Sangat Setuju' }
+      ];
+
+      const likertQs = [
+        { key: 'q1', num: 1, label: 'Saya memahami konsep limit fungsi aljabar.' },
+        { key: 'q2', num: 2, label: 'Saya dapat menyelesaikan soal limit menggunakan substitusi langsung.' },
+        { key: 'q3', num: 3, label: 'Saya memahami kapan metode pemfaktoran perlu digunakan.' },
+        { key: 'q4', num: 4, label: 'Saya dapat menyelesaikan limit menggunakan pemfaktoran.' },
+        { key: 'q5', num: 5, label: 'Saya memahami cara merasionalkan bentuk akar.' }
+      ];
+
+      return `
+        <section class="glass-card max-w-3xl mx-auto w-full p-6 sm:p-8 animate-pop">
+          <div class="text-center mb-6">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-pink-100 text-pink-700 font-bold text-xs uppercase tracking-wider">
+              Refleksi Pembelajaran • 8 Pertanyaan
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-pink-700 mt-2">Refleksi Perjalanan Belajarmu</h2>
+            <p class="text-xs sm:text-sm text-gray-600 mt-1">
+              Skala: 1 = Sangat Tidak Setuju • 2 = Tidak Setuju • 3 = Netral • 4 = Setuju • 5 = Sangat Setuju
+            </p>
+          </div>
+
+          <form onsubmit="submitReflection(event)" class="space-y-4">
+            ${likertQs.map(q => `
+              <div class="p-4 rounded-2xl bg-white border-2 border-pink-100">
+                <p class="font-bold text-sm sm:text-base text-gray-800 mb-2.5">${q.num}. ${q.label}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                  ${scales.map(s => `
+                    <label class="cursor-pointer">
+                      <input type="radio" name="${q.key}" value="${s.val}" ${gameState.reflection[q.key] == s.val ? 'checked' : ''}
+                             onchange="gameState.reflection['${q.key}'] = ${s.val}" class="peer hidden" />
+                      <div class="p-2 rounded-xl border-2 border-pink-100 text-center text-xs font-bold text-gray-600 peer-checked:bg-pink-500 peer-checked:text-white peer-checked:border-pink-600 transition">
+                        ${s.text}
+                      </div>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+
+            <!-- Question 6 -->
+            <div class="p-4 rounded-2xl bg-white border-2 border-pink-100">
+              <label class="block font-bold text-sm sm:text-base text-gray-800 mb-2">
+                6. Materi yang paling mudah saya pahami adalah apa?
+              </label>
+              <input type="text" id="ref-q6" required value="${gameState.reflection.q6}"
+                     placeholder="Tuliskan jawaban singkatmu..."
+                     class="w-full px-4 py-2.5 rounded-xl border-2 border-pink-200 focus:border-pink-500 focus:outline-none text-sm font-semibold" />
+            </div>
+
+            <!-- Question 7 -->
+            <div class="p-4 rounded-2xl bg-white border-2 border-pink-100">
+              <label class="block font-bold text-sm sm:text-base text-gray-800 mb-2">
+                7. Materi yang masih sulit saya pahami adalah apa?
+              </label>
+              <input type="text" id="ref-q7" required value="${gameState.reflection.q7}"
+                     placeholder="Tuliskan jawaban singkatmu..."
+                     class="w-full px-4 py-2.5 rounded-xl border-2 border-pink-200 focus:border-pink-500 focus:outline-none text-sm font-semibold" />
+            </div>
+
+            <!-- Question 8 -->
+            <div class="p-4 rounded-2xl bg-white border-2 border-pink-100">
+              <p class="font-bold text-sm sm:text-base text-gray-800 mb-2.5">
+                8. Game ini membantu meningkatkan pemahaman saya tentang limit fungsi aljabar.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                ${scales.map(s => `
+                  <label class="cursor-pointer">
+                    <input type="radio" name="q8" value="${s.val}" ${gameState.reflection.q8 == s.val ? 'checked' : ''}
+                           onchange="gameState.reflection.q8 = ${s.val}" class="peer hidden" />
+                    <div class="p-2 rounded-xl border-2 border-pink-100 text-center text-xs font-bold text-gray-600 peer-checked:bg-pink-500 peer-checked:text-white peer-checked:border-pink-600 transition">
+                      ${s.text}
+                    </div>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="pt-3 text-center">
+              <button type="submit" class="btn-candy px-9 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-display font-bold text-lg">
+                <i class="fa-solid fa-paper-plane mr-1.5"></i> Submit Reflection
+              </button>
+            </div>
+          </form>
+        </section>
+      `;
+    }
+
+    window.submitReflection = function(e) {
+      e.preventDefault();
+      const q6 = document.getElementById('ref-q6').value.trim();
+      const q7 = document.getElementById('ref-q7').value.trim();
+      if (!q6 || !q7) return;
+      gameState.reflection.q6 = q6;
+      gameState.reflection.q7 = q7;
+      gameState.reflection.submitted = true;
+      playSfx('certificate');
+      navigateTo('certificate');
+    };
+
+    /* ==========================================================================
+       14. CHARACTER-CUSTOMIZED LANDSCAPE DIGITAL CERTIFICATE & COMPLETION
+       ========================================================================== */
+    function renderCertificateScreen() {
+      const char = CHARACTERS.find(c => c.id === gameState.selectedCharId) || CHARACTERS[0];
+      const theme = char.certTheme;
+      const evalRes = evaluateMathScore(gameState.finalChallenge.correctCount);
+      const dateStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+      return `
+        <section class="space-y-6 animate-pop">
+          <!-- Completion & Action Controls -->
+          <div class="glass-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">
+                <i class="fa-solid fa-circle-check mr-1"></i> Completion Screen • Sertifikat Digital Siap
+              </span>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-pink-700 mt-0.5">
+                Sertifikat Edisi ${char.name}
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="downloadPdfCertificate()" id="btn-pdf" class="btn-candy px-5 py-2.5 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-display font-bold text-xs sm:text-sm">
+                <i class="fa-solid fa-file-pdf mr-1.5"></i> Download Certificate as PDF
+              </button>
+              <button onclick="window.print()" class="btn-candy px-5 py-2.5 rounded-2xl bg-indigo-600 text-white font-display font-bold text-xs sm:text-sm">
+                <i class="fa-solid fa-print mr-1.5"></i> Print Certificate
+              </button>
+              <button onclick="playAgain()" class="px-4 py-2.5 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-display font-bold text-xs sm:text-sm">
+                <i class="fa-solid fa-rotate-right mr-1"></i> Main Lagi
+              </button>
+            </div>
+          </div>
+
+          <!-- LANDSCAPE CHARACTER-CUSTOMIZED CERTIFICATE -->
+          <div class="overflow-x-auto pb-2">
+            <div id="certificate-printable"
+                 class="mx-auto w-full min-w-[780px] max-w-[1020px] aspect-[1.414/1] rounded-3xl p-6 sm:p-10 relative overflow-hidden shadow-2xl flex flex-col justify-between select-none"
+                 style="background: ${theme.bg}; border: 10px double ${theme.border}; color: ${char.text};">
+
+              <!-- Decorative Fantasy Fruit, Ribbon, Cake & Math Motifs -->
+              <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-15" viewBox="0 0 1000 700" fill="none">
+                <rect x="24" y="24" width="952" height="652" rx="28" stroke="${theme.border}" stroke-width="4" stroke-dasharray="12 8"/>
+                <!-- Subtle Asymptotic Limit Curve -->
+                <path d="M 60 600 Q 270 580, 490 380 T 940 160" stroke="${theme.accent}" stroke-width="5" fill="none"/>
+                <line x1="60" y1="145" x2="940" y2="145" stroke="${theme.border}" stroke-width="2" stroke-dasharray="8 6"/>
+                <text x="85" y="130" font-family="Fredoka, sans-serif" font-size="26" font-weight="700" fill="${theme.border}">lim x→a f(x) = L</text>
+                <text x="865" y="640" font-family="Fredoka, sans-serif" font-size="64" font-weight="700" fill="${theme.accent}">∞</text>
+              </svg>
+
+              <!-- Certificate Header -->
+              <div class="relative z-10 text-center">
+                <div class="inline-flex items-center gap-2 px-5 py-1 rounded-full text-white font-display font-bold text-xs uppercase tracking-widest shadow-sm"
+                     style="background:${theme.ribbon}">
+                  <i class="fa-solid fa-sparkles"></i> ${theme.edition} <i class="fa-solid fa-sparkles"></i>
+                </div>
+
+                <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-wide mt-2" style="color:${char.primary}">
+                  STRAWBERRY LIMIT LAND CERTIFICATE
+                </h1>
+                <p class="font-display text-sm sm:text-base font-bold opacity-85">
+                  The Sweet Journey to Infinity • Penghargaan Penyelesaian Pembelajaran Limit Fungsi Aljabar
+                </p>
+              </div>
+
+              <!-- Certificate Center: Original Character Illustration + Student Details -->
+              <div class="relative z-10 grid grid-cols-12 gap-6 items-center my-2 bg-white/85 backdrop-blur-sm rounded-3xl p-5 sm:p-6 border-2"
+                   style="border-color:${char.secondary}">
+                <div class="col-span-4 flex flex-col items-center text-center">
+                  ${renderOriginalCharacterSVG(char.id, 'w-32 h-32 sm:w-36 sm:h-36', 'idle')}
+                  <span class="mt-2 px-3.5 py-0.5 rounded-full text-white font-display font-bold text-xs" style="background:${char.primary}">
+                    ${char.name}
+                  </span>
+                  <span class="text-[11px] font-bold opacity-80 mt-0.5">${char.fruitTheme}</span>
+                </div>
+
+                <div class="col-span-8 text-left space-y-2.5">
+                  <p class="text-xs font-extrabold uppercase tracking-wider opacity-75">Diberikan kepada:</p>
+                  <div class="font-display text-2xl sm:text-3xl font-extrabold border-b-2 pb-1" style="border-color:${char.secondary}; color:${char.primary}">
+                    ${gameState.player.name}
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm font-bold pt-1">
+                    <div><span class="opacity-75">Kelas:</span> ${gameState.player.kelas}</div>
+                    <div><span class="opacity-75">Nomor Absen:</span> ${gameState.player.absen}</div>
+                  </div>
+
+                  <p class="text-xs sm:text-sm leading-relaxed pt-1">
+                    Telah menyelesaikan seluruh petualangan pembelajaran <strong>Limit Fungsi Aljabar</strong> (Substitusi Langsung, Pemfaktoran, dan Merasionalkan Bentuk Akar) di <strong>Strawberry Limit Land</strong>.
+                  </p>
+
+                  <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <div class="px-4 py-2 rounded-2xl text-white font-display shadow-sm" style="background:${char.primary}">
+                      <span class="text-[10px] uppercase block opacity-90">Math Score</span>
+                      <span class="text-xl font-extrabold">${evalRes.score} / 100</span>
+                    </div>
+                    <div class="px-4 py-2 rounded-2xl border-2 bg-white font-display" style="border-color:${char.primary}">
+                      <span class="text-[10px] uppercase block opacity-75">Predikat</span>
+                      <span class="text-lg font-extrabold" style="color:${char.primary}">${evalRes.label}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Certificate Footer -->
+              <div class="relative z-10 flex items-end justify-between text-xs font-bold pt-1 px-2">
+                <div>
+                  <div class="opacity-75">Tanggal Penyelesaian:</div>
+                  <div class="font-display text-sm">${dateStr}</div>
+                </div>
+
+                <div class="text-center">
+                  <div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center text-white text-xl shadow" style="background:${theme.accent}">
+                    <i class="fa-solid fa-award"></i>
+                  </div>
+                </div>
+
+                <div class="text-right">
+                  <div class="opacity-75">Game Creator:</div>
+                  <div class="font-display text-sm sm:text-base font-extrabold" style="color:${char.primary}">
+                    CREATED BY ARUNA DIANDRA
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    window.downloadPdfCertificate = async function() {
+      const btn = document.getElementById('btn-pdf');
+      const certEl = document.getElementById('certificate-printable');
+      if (!certEl) return;
+
+      playSfx('click');
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Membuat PDF...';
+
+      try {
+        const canvas = await html2canvas(certEl, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff'
+        });
+        const imgData = canvas.toDataURL('image/png');
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({
+          orientation: 'landscape',
+          unit: 'mm',
+          format: 'a4'
+        });
+        const w = pdf.internal.pageSize.getWidth();
+        const h = pdf.internal.pageSize.getHeight();
+        pdf.addImage(imgData, 'PNG', 0, 0, w, h);
+        const safeName = (gameState.player.name || 'Peserta').replace(/[^a-zA-Z0-9_-]/g, '_');
+        pdf.save(`Strawberry_Limit_Land_Certificate_${safeName}.pdf`);
+        playSfx('star');
+      } catch (e) {
+        showMessage('Gunakan Fitur Cetak PDF', 'Klik tombol <strong>Print Certificate</strong> lalu pilih tujuan <em>Save as PDF</em> untuk menyimpan sertifikat.', gameState.selectedCharId, 'idle');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      }
+    };
+
+    window.playAgain = function() {
+      playSfx('click');
+      gameState.coins = 0;
+      gameState.stars = 0;
+      gameState.adventureHearts = 3;
+      gameState.unlockedWorld = 1;
+      gameState.completedWorlds = [];
+      gameState.worldProgress = {
+        1: { miniGameDone: false, practice1Done: false, practice2Done: false },
+        2: { miniGameDone: false, practice1Done: false, practice2Done: false },
+        3: { miniGameDone: false, practice1Done: false, practice2Done: false }
+      };
+      gameState.activeSeconds = 0;
+      gameState.usedCheckpointIds = [];
+      gameState.finalChallenge = {
+        hearts: 5,
+        currentIndex: 0,
+        correctCount: 0,
+        wrongCount: 0,
+        answered: false,
+        lastSelected: null,
+        completed: false
+      };
+      gameState.reflection.submitted = false;
+      navigateTo('opening');
+    };
+
+    /* ==========================================================================
+       15. BOOTSTRAP ON WINDOW LOAD
+       ========================================================================== */
+    window.onload = function() {
+      renderScreen();
+    };
+  </script>
+</body>
+</html>
